@@ -1,0 +1,2954 @@
+% Lane Clark, Version 1. Complete article including figures, appendices and references.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hmargin=27mm,top=26mm,bottom=27mm,includeheadfoot,
+            headheight=14pt,headsep=5mm,footskip=7mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,microtype}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=1]{hyperref}
+\hypersetup{pdfauthor={Lane Clark},
+ pdftitle={Beyond the reach of ordinary flips. Four-term grafts in rank-23 formulas for 3 \texttimes{} 3 matrix multiplication},
+ pdfsubject={Preprint. Version 1. 18 December 2026},
+ pdfkeywords={matrix multiplication, tensor rank, flip graphs, four-term grafts, finite fields}}
+\title{Beyond the reach of ordinary flips\\[4pt]
+  \large\normalfont Four-term grafts in rank-23 formulas for \(3\times3\) matrix multiplication}
+\author{Lane Clark}
+\date{Preprint\enspace\(\cdot\)\enspace v1\enspace\(\cdot\)\enspace 18 December 2026}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Beyond the reach of ordinary flips}
+\fancyhead[R]{\small Lane Clark}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt plus .5pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.12}
+\linespread{1.04}
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\predisplaypenalty=10000 \postdisplaypenalty=800
+\raggedbottom
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-2.8ex plus -.8ex minus -.4ex}{1.35ex plus .3ex}{\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2.25ex plus -.6ex minus -.4ex}{.95ex plus .2ex}{\normalfont\large\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {1.65ex plus .5ex minus .3ex}{-.65em}{\normalfont\itshape}}
+\long\def\@makecaption#1#2{\vskip 5pt\small
+  \sbox\@tempboxa{\textbf{#1.}\enspace #2}%
+  \ifdim\wd\@tempboxa>\hsize
+    \textbf{#1.}\enspace #2\par
+  \else
+    \global\@minipagefalse\hb@xt@\hsize{\hfil\box\@tempboxa\hfil}%
+  \fi\vskip 4pt}
+\def\@begintheorem#1#2{\trivlist\item[\hskip\labelsep
+  \normalfont\bfseries #1\ #2.]\itshape}
+\def\@opargbegintheorem#1#2#3{\trivlist\item[\hskip\labelsep
+  \normalfont\bfseries #1\ #2\ \textnormal{(#3)}.]\itshape}
+\renewcommand{\@maketitle}{\par\begingroup\centering
+  {\LARGE\bfseries\@title\par}\vskip 1.05em
+  {\large\@author\kern.3em\linkedid\par}\vskip .18em
+  {\small\href{mailto:research@clustroid.ca}{\texttt{research@clustroid.ca}}\par}\vskip .24em
+  {\small\@date\par}\endgroup\vskip .7em}
+\makeatother
+
+\newenvironment{statement}{\par\addvspace{.65\baselineskip}\noindent
+  \begin{minipage}{\linewidth}\setlength{\parindent}{1.25em}}%
+  {\end{minipage}\par\addvspace{.6\baselineskip}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\qed}{\unskip\nobreak\hskip .6em plus 1fill\hbox{\setlength{\fboxsep}{0pt}\fbox{\rule{0pt}{.55em}\rule{.55em}{0pt}}}}
+\newenvironment{proof}[1][Proof]{\par\smallskip\noindent\textit{#1.}\enspace\ignorespaces}{\qed\par\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\T}{\mathsf T}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\GL}{\mathrm{GL}_3(\F)}
+\newcommand{\cmd}[3]{\ensuremath{(#1,#2,\mathrm{#3})}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sect}[1]{\S\ref{#1}}
+\newcommand{\app}[1]{Appendix~\ref{#1}}
+\newcommand{\nref}[1]{Theorem~\ref{th:#1}}
+% The vector strokes use PDF operators. All labels are ordinary LaTeX text.
+\newcommand{\ink}[1]{\ifdefined\XeTeXversion\special{pdf:content #1}\else
+  \ifdefined\pdfextension\pdfextension literal {#1}\else\pdfliteral{#1}\fi\fi}
+% A vector-only box needs an explicit annotation with xdvipdfmx.
+\newcommand{\linkedid}{%
+  \ifdefined\XeTeXversion
+    \special{pdf:ann width 10.08bp height 9.28bp depth .8bp
+      << /Subtype /Link /Border [0 0 0]
+         /A << /S /URI /URI (https://orcid.org/0009-0007-3752-2848) >> >>}%
+    \orcidmark
+  \else
+    \href{https://orcid.org/0009-0007-3752-2848}{\orcidmark}%
+  \fi}
+% ORCID iD icon, ORCID/orcid-angular, src/assets/vectors/orcid.logo.icon.svg
+% Git blob 8aec5959e5a713db6aef4c4ed7a74783cc7a56a0, original geometry and colours.
+\newcommand{\orcidmark}{\raisebox{-.8bp}[9.28bp][.8bp]{\makebox[10.08bp][l]{\ink{q .14 0 0 -.14 0 10.08 cm
+.6509803922 .8078431373 .2235294118 rg
+72 36 m
+72 55.884375 55.884375 72 36 72 c
+16.115625 72 0 55.884375 0 36 c
+0 16.115625 16.115625 0 36 0 c
+55.884375 0 72 16.115625 72 36 c
+h f
+1 0 0 1 18.868966 12.910345 cm 1 1 1 rg
+5.03734929 39.1250878 m 0.695429861 39.1250878 l 0.695429861 9.14431787 l 5.03734929 9.14431787 l 5.03734929 22.6930505 l 5.03734929 39.1250878 l h f
+11.409257 9.14431787 m
+23.1380784 9.14431787 l
+34.303014 9.14431787 39.2088191 17.0664074 39.2088191 24.1486995 c
+39.2088191 31.846843 33.1470485 39.1530811 23.1944669 39.1530811 c
+11.409257 39.1530811 l
+11.409257 9.14431787 l
+h
+15.7511765 35.2620194 m
+22.6587756 35.2620194 l
+32.49858 35.2620194 34.7541226 27.8438084 34.7541226 24.1486995 c
+34.7541226 18.1301509 30.8915059 13.0353795 22.4332213 13.0353795 c
+15.7511765 13.0353795 l
+15.7511765 35.2620194 l
+h f
+5.71401206 2.90182329 m
+5.71401206 4.441452 4.44526937 5.72914146 2.86638958 5.72914146 c
+1.28750978 5.72914146 0.0187670918 4.441452 0.0187670918 2.90182329 c
+0.0187670918 1.33420133 1.28750978 0.0745051096 2.86638958 0.0745051096 c
+4.44526937 0.0745051096 5.71401206 1.36219458 5.71401206 2.90182329 c
+h f
+Q}}}}
+\begin{document}
+\maketitle
+\begin{abstract}
+An ordinary flip rewrites two terms of a matrix multiplication
+formula that share a factor. Can exchanging four terms at once
+reach a formula beyond every sequence of flips? For \(3\times3\)
+multiplication, we replace four terms of a receiver by four from a
+donor with the same sum over the integers. Modulo two, the child
+shares nineteen terms with each parent. From the donor, the shortest
+path takes three flips. From the receiver, no path exists, even to a
+symmetric copy.
+All 23 positions are available. The terms must remain distinct and nonzero.
+Four terms are necessary at this receiver. Even repeated equal-sum
+changes on at most three terms stay in its flip component.
+The exchanged sum has exactly six shortest binary expressions.
+Flips join them in two disjoint triangles. More generally, we
+classify the disconnected flip graphs of shortest expressions
+for three-factor binary tensors through rank four.
+Starting from Perminov's ternary formulas modulo two, equal-sum changes
+on up to four terms reach \(60\,099\) symmetry classes. Every four-term
+move between flip components in this family crosses between the same
+two triangles, up to local changes of bases and factor order.
+\end{abstract}
+\noindent{\small\textit{Keywords}\quad Matrix multiplication \(\cdot\)\
+tensor rank \(\cdot\)\ flip graphs \(\cdot\)\
+four-term grafts \(\cdot\)\ finite fields\par}
+
+\section{Introduction}\label{intro}
+
+Two formulas for \(3\times3\) matrix multiplication can differ
+in just four of their 23 terms and lie in different flip components.
+We give such a pair and use a partition of the starting formula
+to rule out every detour.
+
+In ordinary multiplication, \(a_{12}b_{21}\) contributes to
+entry \((1,1)\) of \(AB\). With only 23 products, a product of two
+linear forms can contribute to several entries with different signs.
+The product and its output instructions together form a \emph{term}.
+A \emph{graft} replaces terms in one formula, the \emph{receiver},
+by equally many terms from a second, the \emph{donor}, with
+the same total contribution. The
+result is the \emph{child}.
+
+For paths, we work modulo two. An \emph{ordinary flip} rewrites two
+terms sharing a factor~\cite{km}. For example, suppose the products
+\(xp\) and \(xq\) contribute to outputs \(E\) and \(F\). Then
+\begin{equation*}
+ xpE+xqF=x(p+q)E+xq(E+F).
+\end{equation*}
+
+\noindent The two copies of \(xq\) at \(E\) cancel. Each such move is reversible.
+The \emph{flip component} of a formula consists of all formulas
+we can reach from it by these moves.
+
+Does a graft give a shortcut or a new destination?
+Kauers and Moosbauer~\cite[\S6, Question~2]{km} asked when a
+replacement involving more than two terms can leave a flip component.
+An earlier experiment~\cite[Edition~25, \S\S5--6]{old} gave a
+finite comparison.
+For each of 950 selected receiver--child pairs, five ordinary flips
+sufficed. Exactly four pairs needed all five, with all 23 positions
+available and any symmetric copy of the child accepted.
+
+In Figure~\ref{map}, no path from the receiver \(R\) reaches
+the child \(C\) or any symmetric copy. The donor \(D\) already
+has the donated terms. Its three flips change four \emph{other} terms.
+
+\begin{figure}[!htb]
+\centering
+\begingroup
+\newcommand{\ptat}[2]{\put(#1,#2){\makebox(0,0){\(\bullet\)}}}
+\newcommand{\tagat}[3]{\put(#1,#2){\makebox(0,0){\small #3}}}
+\setlength{\unitlength}{1bp}
+\begin{picture}(430,126)
+\put(0,0){\ink{q 0.957 g 0.66 G 0.65 w
+10 56 m 175 56 l 180 56 184 60 184 65 c 184 114 l
+184 119 180 123 175 123 c 10 123 l 5 123 1 119 1 114 c
+1 65 l 1 60 5 56 10 56 c h B
+105 2 m 419 2 l 424 2 428 6 428 11 c 428 39 l
+428 44 424 48 419 48 c 105 48 l 100 48 96 44 96 39 c
+96 11 l 96 6 100 2 105 2 c h B
+0.20 G 0.8 w
+67 117 m 139 96 l 67 75 l 36 110 m 139 96 l 36 82 l
+14 101 m 139 96 l 14 91 l S
+1.35 w 139 22 m 385 22 l S
+[5 3] 0 d 0.12 G 143 96 m 385 96 l 385 29 l S [] 0 d
+0.12 g 385 26 m 381 34 l 389 34 l h f Q}}
+\ptat{67}{117}\ptat{67}{75}\ptat{36}{110}\ptat{36}{82}
+\ptat{14}{101}\ptat{14}{91}\ptat{139}{96}
+\ptat{139}{22}\ptat{221}{22}\ptat{303}{22}\ptat{385}{22}
+\tagat{139}{111}{Receiver \(R\)}\tagat{92}{65}{Six alternative first flips}
+\tagat{139}{37}{Donor \(D\)}\tagat{385}{11}{Child \(C\)}
+\tagat{268}{108}{One graft}\tagat{268}{83}{Four terms replaced together}
+\tagat{264}{36}{Three successive flips}
+\end{picture}
+\endgroup
+
+\caption{A graft and two ordinary flip components. Each dot is a
+complete binary formula. The six solid edges at \(R\) are alternative
+first flips. The three from \(D\) to \(C\) are successive flips.
+The dashed arrow is one graft. The shaded regions show only parts of the
+components. Other edges, including some between neighbors of \(R\), are omitted.}
+\label{map}
+\end{figure}
+
+\begin{samepage}
+Following a suggestion of Christian Ikenmeyer,
+Moosbauer~\cite[\S4.8]{thesis} cancelled common terms in binary
+\(2\times2\) formulas to obtain five-term identities. In 2023 he
+reported knowing no identity with fewer than five terms per side
+that resisted flips. Adding identity edges gave no further rank
+improvement in his tests~\cite[pp.~52--53, Alg.~4.19]{thesis}.
+For an isolated tensor, even the three-term identity~\eqref{delta-three}
+resists flips. In a multiplication formula, the other terms may permit a detour.\par
+\end{samepage}
+
+\paragraph{Complete formulas.}
+The child is already present with signs in Perminov's
+collection~\cite{perminov}. We partition the receiver into groups
+whose factor spans survive every flip (\nref{cross}). A rank test
+extends the obstruction to every field (\app{fields}). We prove the necessity
+of four terms both by enumeration (\nref{threshold}) and by the
+parity of a sum of matrix ranks (\app{odd}).
+
+\paragraph{Shortest expressions.}
+For three-factor binary tensors through rank four, we classify the
+disconnected graphs of shortest expressions. Flips and at most
+one use of our exchange or~\eqref{delta-three} connect any two
+shortest expressions of the same tensor, with one specified
+projection allowed (\nref{rule}).
+
+\paragraph{Reachability.}
+From \(21\,585\) ternary originals, four-term changes reach 64
+more binary classes than flips alone (\nref{finite}). With the
+original signed parents, crossing grafts give seventeen children.
+All have binary matches. Four are pairwise inequivalent over
+\(\mathbb Q\) and inequivalent to every input (\nref{signed}).
+
+\paragraph{Evidence.}
+The first separation and the triple bound use only the printed
+parents. The small graphs need no multiplication data. The rational exclusions require all
+ternary inputs. Counting \emph{all} signed crossings also requires
+the closure proof. Appendix~\ref{rebuild} gives the reconstruction.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.00}
+\newcommand{\gotoentry}[2]{\ref{#1}&\hyperref[#1]{#2}&\pageref{#1}}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rlr@{\qquad}rlr@{}}
+\multicolumn{2}{@{}l}{\textit{Contents}}&&
+\multicolumn{2}{l}{\textit{Appendices}}&\\
+\cmidrule(r){1-3}\cmidrule(l){4-6}
+\gotoentry{intro}{Introduction} & \gotoentry{data}{Parents and alignments}\\
+\gotoentry{definitions}{Formulas, grafts and flips} & \gotoentry{fields}{Arbitrary fields}\\
+\gotoentry{cross}{The separating graft} & \gotoentry{odd}{Structural proof for triples}\\
+\gotoentry{local}{Necessity of four terms} & \gotoentry{four}{Graphs and distances}\\
+\gotoentry{triangles}{Shortest expressions} & \gotoentry{projection}{Projection and lifting}\\
+\gotoentry{graph}{Reachability} & \gotoentry{maps}{Sources and signed maps}\\
+\gotoentry{signed}{Signed comparisons} & \gotoentry{rebuild}{Reconstruction}\\
+\gotoentry{end}{Conclusions} & &\hyperref[refs]{References}&\pageref{refs}\\
+\end{tabular*}
+\end{center}
+
+\section{Matrix multiplication formulas, grafts and flips}\label{definitions}
+
+\subsection{Terms and their contributions}\label{terms}
+Let \(A=(a_{ij})\) and \(B=(b_{ij})\) be \(3\times3\) matrices.
+Write \(E_{ij}\) for the matrix with a 1 in position \((i,j)\)
+and zeros elsewhere.
+One of the four terms we take out of the receiver is
+\(a_{12}b_{21}E_{11}\). Another is
+\[
+ (a_{13}+a_{23}+a_{32})(b_{11}+b_{33}-b_{21})(E_{23}-E_{31}).
+\]
+Compute the product once. Add it to entry \((2,3)\) and subtract it
+from \((3,1)\). For example, \(a_{13}b_{21}\) has
+coefficient \(-1\) in the first of these entries and \(+1\)
+in the second. Neither entry should contain it in \(AB\), so
+other terms must cancel both contributions.
+
+Use a \(3\times3\) matrix \(U\) to record the coefficients of
+the first input form.
+Thus \(\langle U,A\rangle=\sum_{i,j}U_{ij}a_{ij}\).
+Use \(V\) for the second and \(W\) for the output instructions.
+A formula using 23 products then reads
+\[
+          AB=\sum_{s=1}^{23}\langle U_s,A\rangle
+                        \langle V_s,B\rangle W_s .
+\]
+Here rank-23 refers to the 23 products. We make no
+assumption that 23 is minimal.
+
+For a single term \((U,V,W)\), pick a variable from each input and
+an output entry. To find the coefficient of \(a_{ij}b_{\ell m}\)
+in entry \((p,q)\), multiply three numbers,
+\[
+                      U_{ij}\,V_{\ell m}\,W_{pq}.
+\]
+The symbol \(U\otimes V\otimes W\) denotes the array of these
+\(9\cdot9\cdot9=729\) numbers. When nonzero, it is a \emph{simple
+tensor}. Adding the arrays for a block gives its \emph{partial
+tensor}. Two blocks are interchangeable precisely when their partial
+tensors agree. For the entire formula we obtain the Brent
+equations~\cite[Eq.~(5.03)]{brent1970}
+\begin{equation}\label{brent}
+ \sum_{s=1}^{23}(U_s)_{ij}(V_s)_{\ell m}(W_s)_{pq}
+                 =\delta_{ip}\delta_{j\ell}\delta_{mq}.
+\end{equation}
+Indeed, \(a_{ij}b_{\ell m}\) occurs in \(AB\) just when \(j=\ell\),
+and then only in entry \((i,m)\). These 729 integer equalities
+also suffice over any field by reduction of the coefficients.
+
+In an \emph{integer graft}, we require equality over the integers and
+use the donor's terms as given. In a \emph{binary replacement} on
+\(k\) positions, we use any \(k\) terms having the required sum over
+\(\F\), the field of two elements. No donor is needed and the equality
+need not hold with signs. This is substitution by an
+identity~\cite[Lemma~4.14]{thesis}. In both cases we keep track of
+whole terms, including the output factor.
+
+\subsection{Ordinary flips at fixed length}\label{literal}
+For paths, we keep 23 distinct nonzero binary terms at every step.
+All positions are available. A vertex is the unordered set of terms
+of one such formula satisfying~\eqref{brent}. We call this a
+\emph{literal} vertex, to distinguish it from a class of formulas
+related by symmetry. Over \(\F\), a nonzero simple tensor determines
+its three factors uniquely, since the only nonzero scalar is 1.
+We use the same letters for integer formulas and their reductions
+when the field is clear.
+
+Call the three positions \(U,V,W\) of a term its \emph{roles}. In
+the example in the introduction, the two terms share \(x\) in the
+first role. For a shared factor in any role, rotate the roles cyclically
+to put a shared factor first, apply the ordinary flip
+\cite[Def.~4]{km}
+\begin{equation}\label{flip}
+ (a,b,c),\ (a,d,e)\ \longmapsto\
+        (a,b+d,c),\ (a,d,e+c),
+\end{equation}
+then undo the rotation. The two extra copies of \(a\otimes d\otimes c\)
+cancel. Either term can come first. Applying the same operation a
+second time undoes it. We keep a move only if its result is a legal
+vertex.
+
+For instructions, number the slots from one and keep their labels
+fixed during the moves. The command \(\cmd{i}{j}{U}\) uses a
+shared first factor. Add \(V_j\) to \(V_i\) and \(W_i\) to \(W_j\).
+Rotate the roles for the other commands. For example,
+\(\cmd{i}{j}{W}\) adds \(U_j\) to \(U_i\) and \(V_i\) to \(V_j\).
+All additions along the path are binary.
+
+The choice of moves matters for connectivity. Medley et
+al.~\cite[Thm.~4.1]{medley} and the formalization by Luu et
+al.~\cite[Thm.~5.1]{acl} allow plus moves and changes of length.
+The meta flip graph of Kauers and Wood~\cite[\S\S1--2]{wood}
+also allows changes of format. Here both the format and the number
+of distinct active terms are fixed.
+
+\subsection{Symmetries and allowed destinations}\label{classgraph}
+A symmetry acts on the whole formula. For instance, transposing
+the product and interchanging the inputs gives the transformation
+\((U,V,W)\mapsto(V^\T,U^\T,W^\T)\). To describe the group in which
+we compare endpoints, it is useful to treat the three matrix
+indices alike.
+
+Put \(Z=W^\T\). Since \(\langle W,C_0\rangle=\operatorname{tr}(ZC_0)\)
+for any output test matrix \(C_0\), we call these \emph{trace
+coordinates}. The three index pairs of the multiplication tensor now
+form a cycle,
+\[
+            \sum_{i,j,k} E_{ij}\otimes E_{jk}\otimes E_{ki}.
+\]
+Choose an invertible binary \(3\times3\) matrix for each index.
+Use the same three matrices on every term,
+\begin{equation}\label{action}
+ (U,V,Z)\longmapsto(PUQ^{-1},QVS^{-1},SZP^{-1}),
+ \qquad P,Q,S\in\GL .
+\end{equation}
+Also allow the six permutations of the three roles, transposing all
+three matrices for odd permutations~\cite{deg,hks,normal}. The group
+\(G\) so obtained preserves the tensor. At each summed index, a matrix cancels its inverse. The role actions relabel the indices.
+These symmetries also preserve flips by linearity and invertibility.
+Swapping the two unshared roles reverses the operand order in~\eqref{flip}.
+
+In the class graph, a vertex is an orbit \([X]=GX\). Join two
+classes if some representatives are one flip apart. Suppose a step
+uses \(X\to Y\) and our walk has arrived at \(gX\). We can take
+\(gX\to gY\). In this way any class walk lifts from our chosen
+start, and every literal walk projects to classes. Distance to
+\([C]\) is therefore the minimum number of flips to any copy \(gC\).
+One class may meet several literal components.
+In particular, a proof that excludes only the literal child
+need not exclude its class.
+
+\section{A four-term graft between distinct flip components}\label{cross}
+
+\subsection{The integer exchange}\label{exchange-section}
+Take as receiver \(R\) and donor \(D\) the formulas
+\texttt{0d2f18ac} and \texttt{37a534ec} of Perminov~\cite{perminov}.
+The prefixes identify the original files. Table~\ref{parents}
+in \app{data} gives every coefficient in file order, with \(W\) in
+ordinary output coordinates. The child \(C\) retains the receiver's
+slot numbers, with the four substitutions of Table~\ref{exchange}.
+It already occurs in that collection as \texttt{2d64f7c4}.
+Indeed, applying \((U,V,W)\mapsto(V^\T,U^\T,W^\T)\) to \(C\)
+and reordering gives that formula with the signs unchanged
+(\app{maps}). The issue is how these three known formulas are connected.
+
+To put all eight terms on the page, abbreviate the input forms by
+\[
+\begin{aligned}
+ x&=a_{12}, & y&=a_{13}+a_{23}+a_{32}, & z&=a_{13}+a_{31}+a_{32},\\
+ p&=b_{21}, & q&=b_{11}+b_{13}+b_{23}, & r&=b_{11}+b_{33},
+\end{aligned}
+\]
+and put \(E=E_{11},\ F=E_{13},\ K=E_{23}-E_{31}\).
+Thus the two terms of \sect{terms} become \(xpE\) and \(y(r-p)K\).
+
+\begin{table}[!htb]\centering
+\caption{The graft. Read across to fill the vacated slot in \(R\)
+with the indicated term from \(D\). The sums agree down the two
+columns. Individual rows need not agree.}\label{exchange}
+\begin{tabular}{@{}rl@{\qquad}rl@{}}
+\toprule
+Slot in \(R\) & Removed & Slot in \(D\) & Inserted\\
+\midrule
+10 & \(xpE\) & 12 & \(-x(r-q)(E+F+K)\)\\
+14 & \(xqF\) & 15 & \(x(p+r-q)(E+K)\)\\
+22 & \(y(r-p)K\) & 22 & \((x+y)(r-p)K\)\\
+23 & \(zr(F-K)\) & 23 & \((x+z)r(F-K)\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{statement}
+\begin{theorem}[One child, two starting points]\label{th:cross}
+The graft in Table~\ref{exchange} preserves the multiplication tensor
+over the integers. Modulo two, \(C\) shares nineteen terms with each
+parent. Three flips take \(D\) to \(C\) itself, and no shorter path
+takes \(D\) to any member of \([C]\). No ordinary flip path takes
+\(R\) to any member of \([C]\).
+\end{theorem}
+\end{statement}
+
+\par\smallskip\noindent\emph{Proof.}\enspace
+Both parent formulas in Table~\ref{parents} satisfy all 729
+equations~\eqref{brent} by direct substitution.
+The first two inserted terms use the same \(x\). Collect
+their coefficients of \(E,F,K\) to get
+\[
+ x\bigl(pE+(q-r)F+pK\bigr).
+\]
+Compared with the first two removed terms, we have gained \(xpK\)
+and lost \(xrF\). In the last two rows, the only change is the
+extra \(x\) in each first factor. It contributes
+\[
+ x(r-p)K+xr(F-K)=xrF-xpK.
+\]
+This gives back exactly what we lost and cancels what we gained.
+The other nineteen terms can stay as they are.
+
+In the first insertion, \(r-q=b_{33}-b_{13}-b_{23}\).
+The product of \(x\) with this form contains three input monomials,
+and \(E+F+K\) sends each to four output entries. Reversing the
+overall sign would spoil \(3\cdot4=12\) coefficients of the
+formula. We would never notice this error modulo two.
+
+\paragraph{The two sets of nineteen.}
+For the path comparison, reduce modulo two. The parents have
+fifteen terms in common, up from eleven when we retain signs
+and allow two sign changes within a term.
+Of the eight terms left on each side, Table~\ref{exchange}
+accounts for four. The child takes those four from \(D\) and the
+remaining four from \(R\).
+
+\begin{table}[!htb]\centering
+\caption{Where the child's terms come from, modulo two. Each entry
+in the last two columns names slots in a parent. Read across for a
+formula and down for the overlaps.}\label{halves}
+\begin{tabular}{@{}lcll@{}}
+\toprule
+Formula & Common terms & Exchanged block & Other four\\
+\midrule
+Receiver \(R\) & 15 & \(R\) slots \(10,14,22,23\) & \(R\) slots \(4,6,13,15\)\\
+Child \(C\)    & 15 & \(D\) slots \(12,15,22,23\) & \(R\) slots \(4,6,13,15\)\\
+Donor \(D\)    & 15 & \(D\) slots \(12,15,22,23\) & \(D\) slots \(4,11,13,14\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Thus each parent shares \(15+4=19\) terms with \(C\).
+From \(R\) we must account for the middle block of four in Table~\ref{halves}. From \(D\)
+we can leave the donated terms in place and work on the last column.
+
+\subsection{The donor's shortest path}\label{donorpath}
+Read the last column of Table~\ref{halves} from the bottom up.
+The four terms there must have the same sum in \(D\) and \(C\),
+since we can cancel the nineteen terms they share. Here is a way
+to turn one set of four into the other.
+\[
+          \cmd{4}{14}{W}\qquad\cmd{11}{4}{U}\qquad\cmd{4}{13}{V}
+\]
+
+To follow the arithmetic, encode the nine entries of a binary factor
+as bits in row order. The weights in the first row are \(1,2,4\), in the
+second \(8,16,32\), and in the third \(64,128,256\).
+Adding factors is bitwise exclusive or, written \(\oplus\).
+In the first step, slots 4 and 14 share output mask 128. Their first
+factors have masks 360 and 72. We put \(360\oplus72=288\) into slot 4.
+In slot 14, the second factor becomes \(135\oplus128=7\).
+Now slots 11 and 4 share the first factor 288. The first flip
+has made the second possible.
+
+\begin{table}[!htb]\centering\small
+\caption{The four donor slots along the path. Read left to right.
+Each triple gives the masks of \(U,V,W\), in that order. The last
+column locates the resulting terms in the child.}\label{route}
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{@{}rccccr@{}}
+\toprule
+\(D\) & Start & After flip 1 & After flip 2 & After flip 3 & \(C\)\\
+\midrule
+4  & \((360,128,128)\) & \((288,128,128)\) & \((288,128,192)\) & \((288,128,120)\) & 13\\
+11 & \((288,320,64)\) & \((288,320,64)\) & \((288,448,64)\) & \((288,448,64)\) & 4\\
+13 & \((40,128,184)\) & \((40,128,184)\) & \((40,128,184)\) & \((264,128,184)\) & 15\\
+14 & \((72,135,128)\) & \((72,7,128)\) & \((72,7,128)\) & \((72,7,128)\) & 6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All nineteen other terms stay put, including the donated block.
+Comparing each column of Table~\ref{route} with the untouched slots of
+Table~\ref{parents} verifies that no term vanishes or duplicates
+another.
+
+\paragraph{Lower bound up to symmetry.}
+If we could get from \(D\) to a copy of \(C\) in at most two
+flips, there would be a formula at most one step from each end.
+Undo the symmetry on the child side. The two lists consisting
+of each endpoint and its neighbors would contain equivalent
+formulas.
+
+We can rule this out with one integer per formula. In each role,
+add the two factor matrices for each unordered pair of terms. Count how
+many of the \(3\binom{23}{2}=759\) resulting matrices have rank
+one. The count survives all of \(G\), since invertible left and
+right multiplication and transposition preserve matrix rank.
+Trying both orders of every pair with a common factor yields eight
+distinct neighbors on each side. Including the endpoints gives the disjoint lists
+\[
+\begin{array}{ll}
+ D & 225,\ 225,\ 227,\ 227,\ 228,\ 228,\ 229,\ 230,\ 231,\\
+ C & 215,\ 218,\ 219,\ 219,\ 219,\ 220,\ 221,\ 222,\ 222 .
+\end{array}
+\]
+
+This proves the distance from \(D\) is three. For the receiver \(R\)
+we must rule out paths of \emph{every} length.
+
+\subsection{A separated partition of the receiver}\label{partition}
+A flip can create a new opportunity, as the first step from \(D\)
+just did. Looking for equal factors in \(R\) tells us where a path
+can start. To say where it can \emph{never} go, we need to control
+the factors that might appear later.
+
+Partition the terms into groups. In each group, take the span of its
+\(U\)'s, the span of its \(V\)'s and the span of its \(W\)'s, viewing
+a matrix as a vector of nine entries. Call the partition
+\emph{separated} if, in each role, the spans of any two different
+groups meet only at zero. This is a pairwise condition. The sum of
+all the spaces need not be direct.
+
+Two terms that share a factor must belong to the same group.
+In~\eqref{flip}, replacing \(b\) by \(b+d\) leaves the span of
+the second factors unchanged, since \(d\) is still there and
+\(b=(b+d)+d\). The same holds for \(e+c\) in the third role.
+The first factors stay put. Thus the groups are still separated,
+with exactly the same spans, after the flip~\cite[compare Thm.~7]{km}.
+By induction they stay separated along \emph{every} path.
+Reordering and the invertible maps in \(G\) preserve the existence
+of a separated partition with given group sizes.
+
+\paragraph{The receiver.}
+Leave sixteen terms on their own and make just two larger groups,
+\[
+        I=\{3,4,6,13,15\},\qquad J=\{10,14\}.
+\]
+From the parent table, bases for their spans are
+\[
+\begin{array}{c@{\qquad}ccc}
+ &U&V&W\\
+ I&320,288,72&256,448,7,128&320,64,128,120\\
+ J&2&8,37&1,4 .
+\end{array}
+\]
+In the first span of \(I\), the seven nonzero masks are
+\(320,288,72,96,264,360,40\).
+None is 2 or a singleton's first mask. In each column, listing at
+most sixteen subset sums per span shows that the two spans intersect
+trivially. The sixteen singleton masks are distinct and outside
+both spans in that column.
+
+\paragraph{The child.}
+In \(C\), the new term in slot 10 shares its second factor with
+slot 9. Both are \(b_{13}+b_{23}+b_{33}\) modulo two. Slot 9 was
+one of the receiver's singletons. It remains to exclude every
+regrouping with the same sizes.
+
+In any separated partition, equalities \(U_4=U_{13}\) and
+\(V_{13}=V_{15}\) force \(4,13,15\) together. Their output span
+contains \(W_4+W_{13}+W_{15}=128=W_6\), forcing in 6. Then
+\(U_6+U_{15}=320=U_3\) forces in 3. This fills the only group
+of size five. But \(V_9=V_{10}\) and \(U_{10}=U_{14}\) force
+three further terms together, and the next largest group has
+room for only two. In fact \(W_9+W_{10}+W_{14}=292=W_{12}\)
+forces a fourth term in with them. Putting both groups together
+would require nine places. This rules out \(C\) and every symmetric
+copy of it, by invariance under \(G\).\qed
+
+\paragraph{The finest separated partition.}
+This argument also gives a general test. Start with singletons.
+Whenever two groups have intersecting spans beyond zero in some
+role, merge them. Each merge is forced in every separated
+partition. When no merge remains, we have a separated partition
+that refines every other one. We will use this finest partition
+again when we compare signed examples.
+For the printed \(R,C\), the obstruction extends to every field
+and to invertible mixings of two terms with a proportional factor.
+The binary equality \(V_9=V_{10}\) need no longer hold, so
+\app{fields} uses a rank condition on a two-dimensional span instead.
+
+\section{The necessity of four terms at the receiver}\label{local}
+
+An exchange of four terms succeeds at \(R\). To see why four are
+necessary, allow every binary replacement on at most three terms,
+with a fresh choice of positions at each step. Even if a first
+replacement can be simulated by flips, it might prepare a triple
+that cannot.
+
+Here is the difficulty in isolation. In each of three binary planes
+take a basis \(a,b\) and put \(c=a+b\). Write \(abc\) for
+\(a\otimes b\otimes c\). Then
+\begin{equation*}\label{delta-three}
+     aaa+bbb+ccc=abc+bca+cab .
+     \tag{$\Delta_3$}
+\end{equation*}
+Both sides expand to the six mixed products in \(a,b\). For example,
+\(abc=aba+abb\).
+The common tensor is \(e_1+e_8+u\) in the notation of Shaw,
+Gordon and Havlicek~\cite[Eq.~(29)]{shaw}. Havlicek~\cite[p.~10]{triads}
+describes its orbit by sums of triples.
+In each role all three factors are different. Neither side admits
+even a first flip. To rule out this behavior at \(R\), we need a
+condition on the sum of the selected terms and a way to ensure that
+the other terms do not obstruct the path.
+
+\subsection{A sufficient condition for simulating a replacement}\label{smallblocks}
+Set aside the other terms for a moment. In arbitrary finite binary
+vector spaces, choose one role to come first and write
+\[
+       T=\sum_{i=1}^k a_i\otimes p_i,\qquad p_i=b_i\otimes c_i .
+\]
+Each \(p_i\) is a rank-one matrix, the outer product of two vectors.
+We call it the \emph{paired product} opposite the chosen role.
+For a triple, take a linear functional \(f\) with values
+\(1,0,1\) on \(a_1,a_2,a_3\). Applying it to the first factors
+leaves the matrix \(p_1+p_3\). Such a choice is always possible for
+independent \(a_i\). In~\eqref{delta-three}, the relation
+\(a+b+c=0\) prevents us from selecting just the first term.
+
+The linear map
+\[
+        f\longmapsto T(f)=\sum_i f(a_i)p_i
+\]
+is a \emph{flattening}. Each value is a \emph{contraction}.
+The rank is at most \(k\). For equality, the vector
+\((f(a_1),\ldots,f(a_k))\) must run through all of \(\F^k\),
+and the \(p_i\) must be independent. The first condition says
+exactly that the \(a_i\) are independent. Conversely, with both
+lists independent the rank is \(k\). In this case we have a \emph{full}
+flattening and its image is \(L=\langle p_1,\ldots,p_k\rangle\).
+We can recover \(L\) from \(T\) however \(T\) is written.
+
+\begin{statement}
+\begin{theorem}[Simulation on at most three positions]\label{th:small}
+Consider a block of \(1\le k\le3\) nonzero simple tensors over \(\F\).
+Suppose one flattening of their sum has rank \(k\). Suppose also
+that no term outside the block has its opposite paired product in
+the image \(L\) of that flattening. Then flips on the selected
+positions alone can reach every expression of the same sum and
+length, up to order. For \(k=1,2,3\) the respective bounds are
+zero, one and three flips.
+\end{theorem}
+\end{statement}
+
+The second condition keeps the other terms from blocking the way.
+Even a correct intermediate sum would be illegal if one of its
+terms duplicated a term we had set aside.
+
+\par\smallskip\noindent\emph{Proof.}\enspace
+Call a rank-one matrix in \(L\) a \emph{point}. In any expression
+of length \(k\), the \(k\) paired products have to span the image
+of the flattening. They therefore form a basis of points.
+Conversely, expand \(T\) in any basis of points. Its coefficients
+are the unique first factors, and they are independent because
+the flattening has rank \(k\). We have turned the problem of
+finding all such expressions into one of finding bases.
+This is the full-rank case of the contraction-space description
+of tensors~\cite{ls,subspaces}. Sidebottom uses it to find
+replacements~\cite{kres,group}.
+
+\paragraph{Basis additions.}
+Add \(p_j\) to \(p_i\), keeping \(p_j\). The corresponding
+adjustment on the first side follows from
+\[
+ a_i\otimes p_i+a_j\otimes p_j
+ =a_i\otimes(p_i+p_j)+(a_i+a_j)\otimes p_j .
+\]
+This works exactly when \(p_i+p_j\) is another point. Two distinct
+rank-one matrices have rank-one sum if and only if they share a
+factor. If they share one, factor it out. Otherwise, taking the
+two factors on each side as bases gives a two-by-two identity
+matrix for their sum. Thus the shared factor lets us implement the displayed basis
+addition by exactly one flip. Conversely, a flip cannot share a first factor, since those
+factors are independent. Every flip therefore gives such an addition.
+
+Basis elements are distinct and nonzero. The hypothesis on the paired products of
+the untouched terms rules out collisions with them. It
+remains to bound the number of basis additions.
+
+In dimension one, the basis is unique. In dimension two, the only
+possible further point is the sum of the two basis members. So one
+addition suffices to pass between different unordered bases.
+
+\paragraph{Rank-one points in dimension three.}
+There are only seven nonzero vectors in \(L\). Start with three
+basis points. If no two share a factor, none of the three pair sums
+is a point. Nor is the triple sum. Indeed, if the factors on one side
+are independent, the sum has rank equal to the dimension spanned on
+the other side, at least two. Otherwise each side consists of the
+three nonzero vectors of a plane. In the bases given by the first two
+on each side, the sum is
+\(\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\).
+In this case only the original basis is possible.
+
+If two points share a factor, they and their sum form a \emph{line}.
+After interchanging sides if necessary, the line consists of the
+three nonzero \(u\otimes z\) with \(z\) in a plane \(V_0\).
+Write the third basis member \(v\otimes w\). If \(v=u\), all
+seven vectors are points. Otherwise \(v\otimes w+u\otimes z\)
+is a point for nonzero \(z\in V_0\) precisely when \(z=w\).
+We obtain a line and an isolated point if \(w\notin V_0\), or
+two intersecting lines if \(w\in V_0\).
+
+We need just these four arrangements. Different subspaces in the
+classification of Lavrauw and Sheekey~\cite[Thm.~3.2, Table~3]{subspaces}
+can have the same arrangement. If both sides span dimension three,
+we have the diagonal subspace up to bases. Otherwise the matrices
+fit in \(2\times3\) up to transposition.
+
+\paragraph{Paths between bases.}
+For a line and an isolated point, every basis must include the
+isolated point. One step on the line suffices. For two intersecting lines,
+first look at the left half of Figure~\ref{square}. Write the points as \(\{c,a_0,a_1\}\) and
+\(\{c,b_0,b_1\}\), where \(a_1=a_0+c\) and \(b_1=b_0+c\).
+Of the ten triples, only the lines themselves are dependent.
+Each of the other eight triples becomes one dot on the right.
+\[
+ C_{ij}=\{c,a_i,b_j\},\quad D_j=\{a_0,a_1,b_j\},\quad
+ E_i=\{a_i,b_0,b_1\}\qquad(i,j=0,1).
+\]
+\begingroup
+\newcommand{\dotat}[2]{\put(#1,#2){\makebox(0,0){\(\bullet\)}}}
+\newcommand{\labat}[3]{\put(#1,#2){\makebox(0,0){\small \(#3\)}}}
+\newcommand{\drawgraph}[1]{\ifdefined\XeTeXversion\special{pdf:content #1}\else
+  \ifdefined\pdfextension\pdfextension literal {#1}\else\pdfliteral{#1}\fi\fi}
+
+\begin{figure}[!htb]\centering
+\setlength{\unitlength}{1bp}
+\begin{picture}(392,150)
+\put(0,0){\drawgraph{q 0.8 w 0.20 G 24 74 m 144 74 l 84 28 m 84 120 l S
+240 43 m 314 43 l 314 105 l 240 105 l h S
+240 105 m 277 133 l 314 105 l 348 74 l 314 43 l 277 15 l 240 43 l 206 74 l h S Q}}
+\dotat{24}{74}\dotat{144}{74}\dotat{84}{28}\dotat{84}{120}\dotat{84}{74}
+\labat{12}{74}{a_0}\labat{156}{74}{a_1}\labat{84}{132}{b_0}
+\labat{84}{15}{b_1}\labat{74}{84}{c}
+\dotat{240}{43}\dotat{314}{43}\dotat{240}{105}\dotat{314}{105}
+\dotat{277}{133}\dotat{277}{15}\dotat{206}{74}\dotat{348}{74}
+\labat{256}{94}{C_{00}}\labat{298}{94}{C_{10}}
+\labat{256}{54}{C_{01}}\labat{298}{54}{C_{11}}
+\labat{277}{144}{D_0}\labat{277}{4}{D_1}
+\labat{192}{74}{E_0}\labat{362}{74}{E_1}
+\end{picture}
+
+\caption{Points and bases for two intersecting lines. On the left,
+the three points of each line sum to zero. On the right, each
+vertex is an unordered basis and each edge is a flip. Adding
+\(a_0\) to \(a_1\) in \(D_0\) gives \(c\) and takes us to
+\(C_{00}\).}\label{square}
+\end{figure}
+\endgroup
+
+The four \(C_{ij}\) form a square. Each other vertex joins
+both ends of a side. From any corner, we can reach a given side in
+at most one step. Any two sides have ends that coincide or are
+adjacent. Thus we can enter the square, take at most one step
+along it and leave, using at most three flips in all.
+The distance from \(D_0\) to \(D_1\) is three.
+
+Finally, suppose all seven points are available. If two bases share
+\(x\), work modulo \(\langle x\rangle\). One addition suffices to
+match the two projected bases. Lift it if needed, then add \(x\) to
+one or both remaining entries to correct their lifts. If the bases
+are disjoint, the second must contain the triple sum and two pair
+sums of the first, since the three pair sums are dependent.
+Up to relabelling, the following route covers every such pair.
+\[
+ \{x,y,z\}\to\{x,x+y,z\}\to\{x+z,x+y,z\}
+       \to\{x+z,x+y,x+y+z\}.\tag*{\hbox{\setlength{\fboxsep}{0pt}\fbox{\rule{0pt}{.55em}\rule{.55em}{0pt}}}}
+\]
+
+\paragraph{A collision with the background.}
+In Figure~\ref{square}, take \(T=\alpha\otimes c+
+\beta\otimes a_0+\gamma\otimes b_0\), with
+\(\alpha,\beta,\gamma\) independent. From \(D_0\) to \(E_0\)
+we could go through \(C_{00}\) in two steps. Now freeze a further
+term \(\alpha\otimes c\) outside the block. It forbids \(C_{00}\)
+by duplication. No other basis is forbidden. In \(C_{ij}\),
+the coefficient of \(c\) is \(\alpha+i\beta+j\gamma\), equal
+to \(\alpha\) only at \(i=j=0\). The four outer bases omit \(c\). The only available neighbors of \(D_0,E_0\) are now
+the opposite corners \(C_{10},C_{01}\), respectively. The shortest
+route has grown to four flips, via \(C_{10},C_{11},C_{01}\).
+Thus the condition on untouched terms has a concrete purpose.
+It is sufficient, and its failure alone does not imply a collision.
+
+\subsection{Induction over all choices of positions}\label{threshold}
+To escape by changing triples, one might try a harmless first
+replacement that prepares a more useful second one. We have to
+control the triples available \emph{after} each move.
+
+\begin{statement}
+\begin{theorem}[The receiver and three-term changes]\label{th:threshold}
+Starting at \(R\), every sequence of equal-sum binary replacements
+on at most three terms stays in its literal flip component. At each
+step the positions may be chosen afresh. At most three flips on the
+chosen positions suffice to carry out that step.
+\end{theorem}
+\end{statement}
+
+\begin{proof}[Proof by exhaustive enumeration]
+Here the entire ordinary component is small enough to list. Start
+a queue with \(R\). At each formula, try both orders of each pair
+with a common factor, for every shared role. Discard any illegal
+result, sort the 23 triples of masks and put each previously unseen
+list in the queue. Only term order is ignored. The queue empties
+after 72 formulas. Grouped by distance from \(R\), they give
+\[
+\begin{array}{c@{\qquad}rrrrrrr}
+ \text{Distance}&0&1&2&3&4&5&6\\
+ \text{Formulas}&1&6&11&12&18&16&8 .
+\end{array}
+\]
+This also gives a second check on separation. Count the terms for
+which all three factor matrices have rank one. These 72 formulas
+give counts between twelve and fourteen. Every copy of \(C\) gives
+eleven.
+
+For each formula, we make two tests over \(\F\). First, for each
+choice of a role, the 23 paired products on the other two roles
+are independent. All \(72\cdot3=216\) lists have rank 23.
+Second, for every triple of terms, at least one of the three
+roles has independent factors. This holds for all
+\(72\binom{23}{3}=127\,512\) triples. For the first test, reduce a matrix with 23 columns of length 81.
+For the second, three nonzero binary vectors are independent
+precisely when they are distinct and their sum is nonzero.
+
+For a triple, choose the independent role. The first test gives
+both the other half of a full flattening and the background
+condition in \nref{small}. Indeed, none of the other twenty paired
+products can be in the span of the three we chose. For a pair,
+choose any role where the factors differ and argue in the same way.
+A single term is determined by its sum.
+
+Thus every allowed replacement from any of the 72 formulas can
+be carried out by flips. Its endpoint is among the same 72 formulas. Both tests apply
+again, so we can repeat the argument.
+\end{proof}
+
+The enumeration is small, but the conclusion also follows from the
+group tensors of \sect{partition}. The alternative proof in
+\app{odd} avoids listing the component. It also explains why no
+shared-factor flip from any of these states can create a zero or
+a duplicate. Such a move would shorten a group or violate separation.
+
+\begin{statement}
+\begin{corollary}[Sharp overlap]\label{sharp}
+Among binary formulas whose entire orbit misses the flip component
+of \(R\), the largest possible overlap with \(R\) is nineteen terms.
+\end{corollary}
+\end{statement}
+
+\begin{proof}
+Suppose a copy of a target shares at least twenty terms with \(R\).
+Cancel twenty common terms from the two sums. The remaining
+triples have equal sum, so \nref{threshold} gives a path of at most
+three flips to that very copy. This excludes an overlap of twenty.
+The child \(C\) attains nineteen by \nref{cross}.
+\end{proof}
+
+The donor can reach \(C\), so this argument says nothing about its
+best alignment. A separate comparison of nineteen-term subsets
+in \sect{overlap} gives the same maximum for \(D\) and \(C\).
+
+\section{Shortest binary tensor expressions through rank four}\label{triangles}
+
+Set the nineteen other terms aside. For a fixed tensor \(T\) in a
+product of three finite-dimensional binary vector spaces, the
+\emph{tensor rank} is the least number of simple tensors summing
+to \(T\). Its \emph{expression graph} has as vertices the shortest
+such expressions, ignoring term order only. The edges are ordinary
+flips. There is no identification by changes of bases.
+
+In Figure~\ref{map} a vertex has 23 terms. In the next example a
+vertex has just four. Disconnection of the smaller graph cannot by
+itself preclude a detour in the larger one. This is why we proved
+the obstruction in \sect{partition} on the whole formula.
+
+\subsection{The six expressions of the exchanged sum}\label{six}
+Work modulo two. Put \(h=r+p\), so \(r=p+h\).
+The input lists \(x,y,z\) and \(p,q,h\), and the output list
+\(E,F,K\), are each independent. In these bases, use juxtaposition
+for tensor product and group by the first factor. The removed
+sum becomes
+\begin{equation}\label{block}
+    T=xM+yN+zO,\qquad
+    M=pE+qF,\quad N=hK,\quad O=(p+h)(F+K).
+\end{equation}
+Here \(M,N,O\) are matrices with rows indexed by \(p,q,h\)
+and columns by \(E,F,K\). In particular, \(M\) has two diagonal
+ones, and \(N\) supplies the third. We can transfer \(N+O\)
+into the coefficient of \(x\), provided we also add \(x\) to
+each of \(y,z\). This gives
+\[
+    T=xM'+(x+y)N+(x+z)O,\qquad
+    M'=M+N+O=p(E+F+K)+(q+h)F.
+\]
+The donor uses a different split of this same \(M'\), namely
+\[
+                  (p+q+h)(E+F+K)+(q+h)(E+K).
+\]
+
+\begingroup
+\newcommand{\dotat}[2]{\put(#1,#2){\makebox(0,0){\(\bullet\)}}}
+\newcommand{\labat}[3]{\put(#1,#2){\makebox(0,0){\small #3}}}
+\newcommand{\drawgraph}[1]{\ifdefined\XeTeXversion\special{pdf:content #1}\else
+  \ifdefined\pdfextension\pdfextension literal {#1}\else\pdfliteral{#1}\fi\fi}
+
+\begin{figure}[!htb]\centering
+\setlength{\unitlength}{1bp}
+\begin{picture}(315,85)
+\put(0,0){\drawgraph{q 0.95 w 0.20 G
+38 23 m 38 69 l 85 46 l h 230 46 m 277 69 l 277 23 l h S
+[4 3] 0 d 0.12 G 85 46 m 230 46 l S Q}}
+\dotat{38}{23}\dotat{38}{69}\dotat{85}{46}
+\dotat{230}{46}\dotat{277}{69}\dotat{277}{23}
+
+\labat{90}{73}{Removed}\labat{225}{73}{Inserted}
+\labat{158}{58}{Four-term graft}
+\labat{158}{33}{\(\Delta_4\)}
+\labat{38}{8}{Splits of \(M\)}
+\labat{277}{8}{Splits of \(M'\)}
+\end{picture}
+
+\caption{The expression graph of~\eqref{block}. Each vertex is a
+four-term expression. The left triangle consists of splits of \(M\),
+the right of splits of \(M'\). Only the solid edges are flips.
+The dashed line marks the exchange in Table~\ref{exchange} modulo two.}
+\label{twotri}
+\end{figure}
+\endgroup
+
+\noindent For a rank-two matrix over \(\F\), there are exactly three
+unordered ways to split it into two rank-one matrices. Choose any two of the three nonzero
+vectors in its column space. Expanding each column in that basis
+determines the two row factors uniquely. For \(M\) the possible column bases
+are \(\{p,q\},\{p,p+q\},\{q,p+q\}\). Replacing \(xpE+xqF\)
+by \(x(p+q)E+xq(E+F)\) changes the first basis to the last.
+One addition suffices between any two, giving the three edges
+on each side of Figure~\ref{twotri}.
+
+\begin{statement}
+\begin{proposition}[Two triangles]\label{prop:triangles}
+The tensor in~\eqref{block} has rank four. Its six shortest
+expressions are exactly the three splits on each side of
+Figure~\ref{twotri}. No flip joins the two sides.
+\end{proposition}
+\end{statement}
+
+\begin{proof}
+Contracting~\eqref{block} on the first role gives all matrices in
+\(L=\langle M,N,O\rangle\). Row reduction gives the ranks in Table~\ref{slices}. For example, \(M+N\) is the
+identity, and \(N+O=p(F+K)+hF\) has rank two.
+
+\begin{table}[!htb]\centering
+\caption{The contraction space of the removed block. Only two
+of its seven nonzero matrices have rank one.}\label{slices}
+\begin{tabular}{@{}cl@{}}\toprule
+Matrix rank & Elements of \(L\)\\\midrule
+1 & \(N,\ O\)\\
+2 & \(N+O,\ M,\ M'=M+N+O\)\\
+3 & \(M+N,\ M+O\)\\\bottomrule
+\end{tabular}
+\end{table}
+
+A three-term expression would need
+three rank-one matrices spanning \(L\), and there are only two.
+Fewer than three terms could not span \(L\) at all.
+
+In any shortest expression, the paired products on any two roles
+are independent. Otherwise substitute a dependence and collect the
+opposite factors to get a shorter expression. Thus in our case
+the four paired products span a space one dimension larger than
+\(L\). We use the rank-two split method of Sidebottom's
+\emph{kres}~\cite[lines 16--42]{kres} to see what that extra
+dimension allows.
+
+Each of the four basis matrices lies either in \(L\) or in its
+one other coset. A sum lies in \(L\) just when it uses an even
+number of outside matrices. Hence the inside matrices and the
+pair sums of outside matrices generate \(L\). The inside ones can
+only be \(N,O\). To get beyond \(\langle N,O\rangle\), some
+outside pair must sum to \(M\) or \(M'\), since a pair sum
+cannot have rank three.
+
+Suppose a third basis matrix lies outside. Take it together with
+that pair. Their three pair sums are distinct, have rank at most
+two and add to zero. By Table~\ref{slices}, after labelling the
+three matrices \(P,Q,S\) we must have
+\[
+            P+Q=M,\qquad P+S=M',\qquad Q+S=N+O.
+\]
+The column factors in the two splits \(Q+S\) and \(N+O\) are
+bases of the same binary plane. They share a vector. If, for
+example, \(Q\) and \(N\) share it, then \(Q+N\) has rank at most
+one, so \(M+N=P+(Q+N)\) has rank at most two. But each of
+\(M+N,M+O,M'+N,M'+O\) has rank three. This excludes every
+choice of the shared vector.
+
+Exactly two basis matrices lie outside. The other two must be
+\(N,O\). If the outside pair sums to \(M\), comparing the
+coefficients in~\eqref{block} forces its two first factors to be
+\(x,x\) and the other two to be \(y,z\). For \(M'\) the same
+comparison gives \(x,x,x+y,x+z\). The same rank-three test prevents any summand of either
+split from sharing a matrix factor with \(N\) or \(O\). The only
+flips are those on the shared \(x\) within a split.
+Thus the two triangles in Figure~\ref{twotri}
+form the entire graph.
+\end{proof}
+
+\subsection{Two identities and one projection}\label{extra}
+We have seen two impediments to connectivity. The two sides
+of~\eqref{delta-three} allow no first move. The two sides of
+the graft each allow moves, but the moves stay in a triangle.
+Both identities will serve as additional rules.
+
+For \(\Delta_3\), replace one side of~\eqref{delta-three} by the
+other. For \(\Delta_4\), use Table~\ref{exchange} modulo two. Here
+is the latter rule in local coordinates. In each of the three
+bases \((x,y,z),(p,q,h),(E,F,K)\), use the bits \(1,2,4\) for
+the three basis vectors. For example, \((4,5,6)\) stands for
+\(z(p+h)(F+K)\).
+\begin{equation*}\label{delta-four}
+\begin{aligned}
+ &(1,1,1),\ (1,2,2),\ (2,4,4),\ (4,5,6)\\
+ &\hspace{12mm}\longleftrightarrow\
+ (1,7,7),\ (1,6,5),\ (3,4,4),\ (5,5,6).
+\end{aligned}\tag{\(\Delta_4\)}
+\end{equation*}
+We allow one projected version of~\eqref{delta-four}. On
+\emph{both} sides, replace the first factors according to
+\begin{equation}\label{proj}
+            x\mapsto u+v,\qquad y\mapsto u,\qquad z\mapsto v,
+            \qquad u,v\ \text{independent}.
+\end{equation}
+This gives a second four-term identity, now in dimensions \(2,3,3\).
+For instance, the inserted first factors \(x,x,x+y,x+z\) become
+\(u+v,u+v,v,u\). Leave the other two roles unchanged.
+
+In applying a rule we may reverse it, permute roles and choose
+bases for its local spans. Make the same choices on both sides.
+One side must then match actual terms of the current expression.
+The projected rule is another identity that can be matched this
+way. Projecting a vertex or changing its basis is never a free
+step along the path.
+
+Two tensors have the same \emph{type} here if independent linear
+isomorphisms of their three supports, together with a permutation
+of roles, carry one tensor to the other. The support in one role
+is the space of contractions against the other two roles together.
+Its dimension is the corresponding flattening rank.
+
+\begin{statement}
+\begin{theorem}[Connectivity through rank four]\label{th:rule}
+For every three-factor binary tensor of rank at most four, any two
+shortest expressions can be joined by flips and at most one other
+step in total. That step may use \(\Delta_3\) or \(\Delta_4\), with
+the single projection~\eqref{proj} allowed for \(\Delta_4\).
+At rank four, precisely two tensor types remain disconnected under
+arbitrary repeated replacements on at most three terms. They are
+the type of~\eqref{block} and that of its projection~\eqref{proj}.
+\end{theorem}
+\end{statement}
+
+For example, if we start at either of the two unmarked vertices
+in the left triangle of Figure~\ref{twotri}, we can flip to the
+removed block. Now apply \(\Delta_4\). A final flip, if needed,
+takes us to either of the other vertices on the right.
+The proof of \nref{rule} is computer-assisted. We treat ranks below
+four first, use the finite calculation in \nref{four} to locate the
+disconnected graphs at rank four, and then check the required moves.
+The distance bounds in that calculation will matter when we restore
+the other nineteen terms.
+
+\subsection{Intrinsic supports and ranks below four}\label{low}
+Even in large ambient spaces it suffices to work in the three
+supports. In a shortest expression the paired products are
+independent, as in Proposition~\ref{prop:triangles}. A functional
+on their space can select any one of them, recovering the opposite
+factor. All such contractions lie in the span of those factors.
+Thus every shortest expression spans exactly the same three
+spaces. Moreover, we can test for shorter expressions in these
+spaces alone, by projecting any prospective shorter expression
+onto them and dropping zero terms.
+
+For ranks zero and one the expression is unique. For rank two,
+choose a role where the factors differ and apply \nref{small}.
+For rank three the same theorem works whenever a flattening is full.
+Otherwise all three supports have dimension two. A one-dimensional
+support would leave a matrix of rank three on the other roles.
+In three binary planes, the only disconnected case consists of
+\[
+          aaa+bbb+ccc,\qquad abc+bca+cab,\qquad acb+bac+cba
+          \qquad(c=a+b).
+\]
+These are three isolated vertices. Cycling \(a,b,c\) in the second
+plane and cycling them backwards in the third is linear and cycles
+the three expressions. Thus one use of \(\Delta_3\) joins any two.
+There is a short finite check. In three planes, choose three of
+the \(3^3=27\) nonzero simple tensors in all \(2\,925\) ways.
+Group by sum, discard sums obtainable with fewer terms and try
+every flip within each group. For rank three this gives, up to
+local bases and role order, the three isolated vertices above
+or a connected graph of ten vertices. Section~\ref{three}
+proves this directly. For the underlying tensor orbits see
+Lavrauw and Sheekey~\cite[Thms.~3.4--3.5]{planes}.
+
+\subsection{Distances and the classification at rank four}\label{classify}
+
+\begin{statement}
+\begin{theorem}[Rank-four expression graphs]\label{th:four}
+Let \(T\) be a three-factor binary tensor of rank four. If one
+flattening has rank four, its expression graph is connected and
+has diameter at most six. The bound improves to five if no factor
+is common to all four terms. Without a full flattening, exactly
+four types have disconnected graphs. All other graphs in this
+case have diameter at most six.
+\end{theorem}
+\end{statement}
+
+\noindent\emph{Computer-assisted proof. Case 1. A full flattening.}\enspace
+The basis correspondence in the proof of \nref{small} holds for
+any length with a full flattening. If all terms share a factor,
+put that factor last and take the first role as the independent
+one. Both remaining nonconstant lists are independent by
+minimality. Every nonzero combination of the paired products has
+rank one. Gaussian elimination can therefore use every basis
+addition. Compare the generalized flip of Medley et
+al.~\cite[\S5.2 and App.~B]{medley} and Koyfman~\cite[\S3]{koyfman}.
+In general a sum of two basis matrices can have rank two.
+
+For each of the two lists opposite a full flattening,
+take the first independent occurrences as a basis. At current
+dimension \(d\), the next vector can be any of the \(2^d-1\)
+nonzero vectors in the span or the next basis vector. Starting at
+\(d=0\) gives 26 lists. Of the \(26^2\) ordered pairs of lists,
+450 have independent paired products.
+
+Mark the nonzero subset sums of those products that have matrix
+rank one. Of the fifteen possible sums, only the marked ones may
+occur in a basis. List the independent four-subsets of this set
+and search by adding one member to another whenever the new member
+is marked. Across the 450 starts, the search reaches all
+\(14\,364\) bases counted with these multiplicities. Every basis can
+itself be normalized as a start. The maximum distance is six,
+attained only at two starts with a common factor. They give the four-wire controlled-NOT problem with
+permutations free~\cite[Table~1]{cnot}. Of the four earlier pairs at distance five,
+the one displayed in Edition~25~\cite[\S6]{old} attains the
+bound of five without a common factor, even with all 23 terms
+available. Sections~\ref{fullcalc} and~\ref{prescribed} give the
+distance counts and the sharp example.
+
+\paragraph{Case 2. No full flattening.}
+Without a full flattening, all three lists span at most three
+dimensions. We need to recognize the same four-term expression in
+different bases. A convenient description is to record which subsets
+of the four columns sum to zero in each role.
+Number the columns by the bits \(1,2,4,8\). A \emph{relation mask}
+is the sum of the bits of a nonempty subset with zero column sum.
+
+For instance, in the order \(xpE,xqF,yN,zO\), the first two \(x\)'s
+give the relation mask \(1+2=3\). In the second role,
+\(p+h+(p+h)=0\) gives \(1+4+8=13\). In the last role,
+\(F+K+(F+K)=0\) gives \(2+4+8=14\). Thus our example has
+pattern \((3,13,14)\). Flip the first two terms as in \sect{six}.
+The second-role list becomes \(p+q,q,h,p+h\), and the third becomes
+\(E,E+F,K,F+K\). Both lists now sum to zero. The pattern has changed
+to \((3,15,15)\) while the tensor has stayed fixed.
+
+In general, record \emph{all} nonzero relation masks per role.
+Sort the masks within each role, sort the three resulting lists
+and take the lexicographic minimum over the 24 common orders of
+the four terms. This is the \emph{pattern}. Equal relation spaces
+mean that sending corresponding vectors to one another defines
+an isomorphism on their spans. Thus equal patterns identify
+expressions up to local changes of bases and role permutation.
+
+\paragraph{From lists to shortest expressions.}
+Of the 26 normalized lists, 25 have dimension at most three. Form triples
+of these lists, require independence of all three paired lists
+and keep one example per pattern. This gives 82 candidates.
+
+Embed the three spans in copies of \(\F^3\). Group the
+\(\binom{343}{2}=58\,653\) pairs of the \(7^3=343\) nonzero
+simple tensors by sum. Test the target against zero, singles,
+pairs and sums of a single and a pair. This removes 33 candidates
+that have a shorter expression, leaving 49.
+
+\paragraph{From expressions to tensor types.}
+A pattern describes \emph{a way of writing} a sum. A tensor type
+describes \emph{the sum itself}, up to local basis changes and
+role order. For each target, match
+pairs whose sums add to that target. This gives all its expressions
+of length four. Record their patterns. If two targets have a pattern
+in common, the isomorphism above carries one sum to the other.
+Conversely, such a map transports every expression. So the two
+sets of patterns are identical or disjoint.
+
+There are eighteen distinct sets. For example, all six vertices in
+Figure~\ref{twotri} together contribute two patterns but just
+one tensor type. Comparing with the representatives of Bremner
+and Hu~\cite[Table~8]{bh} identifies that type as row 21.
+The eighteen sets match their eighteen rank-four rows individually.
+For each target, generate all flips and search from every expression.
+Four graphs are disconnected. Among the others no diameter exceeds
+six. Table~\ref{orbits} gives the graph sizes and diameters for
+every row.\qed
+
+\begin{table}[!htb]\centering
+\caption{The four disconnected rank-four cases. Row numbers refer to
+Bremner and Hu. The last column gives the one step needed between
+components, allowing flips before and after it.}\label{exceptions}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Row & Components under flips & Step between components\\
+\midrule
+15 & Three isolated vertices & \(\Delta_3\) on three terms\\
+17 & Three triangles & \(\Delta_3\) on three terms\\
+21 & Two triangles & The graft \(\Delta_4\)\\
+16 & Two triangles & The projected \(\Delta_4\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Moves between components}\label{join}
+\begin{proof}[Completion of the proof of \nref{rule}]
+Only the four rank-four types in Table~\ref{exceptions} still
+require a move beyond flips.
+Two distinct four-term expressions of the same tensor can be
+related by one change on at most three terms exactly when they
+share a term. Keep that term and cancel it from the equality of sums.
+
+In rows 15 and 17, each pair of components has exactly one pair
+of expressions with a common term. After cancellation, the two
+triples must be shortest expressions. A shorter one would shorten
+the original four-term sum as well. Nor can flips connect the
+triples. Any such path would extend to the four terms, since a
+collision with the common term would allow cancellation and
+contradict minimality. This leaves the isolated triple case of
+\sect{low}. One use of \(\Delta_3\) suffices.
+
+In rows 21 and 16, no expressions from opposite triangles have a
+common term. Therefore even a sequence of changes on triples stays
+in the starting triangle. For row 21, Figure~\ref{twotri} gives
+the missing step. Its six vertices project bijectively to all six
+vertices of row 16. Checking each pair shows that adjacency and
+nonadjacency are preserved. The projected rule therefore supplies
+the step for row 16. Sections~\ref{incidences} and~\ref{projection}
+detail the incidence and projection checks. Within each component,
+ordinary flips take us to or from the required endpoint.
+\end{proof}
+
+The two types have support dimensions \(3,3,3\) and \(2,3,3\).
+An invertible change of bases cannot turn one into the other.
+The projection supplies the rule in the smaller supports.
+Section~\ref{lift} proves that the original identity admits
+no four-term lift with larger support.
+
+\section{Reachability from the ternary formulas}\label{graph}
+
+\subsection{Starting classes and closure}\label{family}
+So far we have used shortest expressions in isolation. We make
+no assumption that a multiplication formula of length 23 is shortest.
+Restoring the other terms could change the answer in two ways. A term outside a block might obstruct a short route inside
+it, as in Figure~\ref{square}. In the other direction, a path
+that changes some of the nineteen terms might let us get around
+the gap between the two triangles. We excluded this for \(R\) by
+a partition. We now ask about \emph{all} four-term changes reachable
+from one collection of starting formulas.
+
+Use the \(21\,585\) formulas with entries in \(\{0,1,-1\}\) marked
+\texttt{ZT} in Perminov v1.0~\cite{perminov}. Reduce them modulo two.
+We count vertices of the \emph{class graph} of
+\sect{classgraph}. Every equal-sum replacement is carried to
+another one by a symmetry, so the lifting argument applies to
+these moves too.
+
+Take the smallest set of classes containing those starts and closed
+under equal-sum binary replacements on at most four terms. This
+definition allows repeated moves, including moves on newly reached
+formulas. No donor is required.
+Call this family \(\mathcal F\). Its definition uses only the
+original formulas and the permitted moves.
+
+\begin{statement}
+\begin{theorem}[Reachability in \(\mathcal F\)]\label{th:finite}
+From the \(9\,408\) starting classes, flips reach \(60\,035\) classes
+in 530 components. Allowing equal-sum replacements on at most four
+terms adds one ordinary component of 64 classes.
+
+On the same \(60\,099\) classes of \(\mathcal F\), flips and
+replacements on at most three terms give the same 531 components.
+Replacements on at most four terms give 504 components.
+
+At every representative in \(\mathcal F\), each legal four-term
+replacement either takes at most five flips on the selected positions
+or crosses ordinary components. Every crossing uses the two triangles
+of Figure~\ref{twotri} up to local bases and role order, without
+projection. At every occurrence of this type, all three choices in
+the opposite triangle are legal and cross.
+\end{theorem}
+\end{statement}
+
+The first count fixes the starts and varies the destinations.
+The second fixes the larger vertex set and varies the edges.
+In particular, the change from 530 to 531 ordinary components
+comes from adding vertices. The change from 531 to 504 comes
+from joining components on the larger set.
+
+\paragraph{Computer-assisted proof.}
+We must show both that every listed class can be reached and that
+there is no way out of the list. A closed list alone might contain
+whole components with no route to them from the starts. A list
+of paths alone might overlook an exit.
+Appendix~\ref{rebuild}
+gives a reconstruction from the originals and describes how the
+symmetry instructions are checked.
+
+\subsection{Reaching the listed classes}\label{reaching}
+Assign each original to a class and follow every ordinary flip,
+keeping a queue of new classes. Each time a class is used again,
+check an explicit symmetry on all 23 terms. To separate different
+classes, form two multisets of rank triples, one for individual
+terms and one for the 253 factorwise pair sums. Minimize their
+two histograms together over a common permutation of roles. Compare
+Sidebottom~\cite{side}, who sorts within triples, and
+Tomar~\cite[App.~B.1]{tomar} for a common permutation.
+Different signatures exclude equivalence. Distinct labels here all have different signatures. Agreement
+alone would leave equivalence open.
+
+The ordinary queue empties after \(60\,035\) classes. Now take
+Perminov's \texttt{6a191bbb} and make one binary replacement
+in its original coordinates.
+
+\begin{table}[!htb]\centering
+\caption{One binary replacement into the extra component.
+Read from the first to the last triple for the replacement.
+The middle triple shows how to obtain the same result by the
+four-term rule followed by one flip. All masks are in the
+original \(U,V,W\) coordinates.}\label{bridge}
+\begin{tabular}{@{}rlll@{}}
+\toprule
+Slot & Before & After \(\Delta_4\) & After \(\cmd{18}{14}{V}\)\\
+\midrule
+14 & \((65,4,450)\) & \((7,4,4)\) & \((65,4,4)\)\\
+18 & \((257,4,260)\) & \((70,4,256)\) & \((70,4,260)\)\\
+19 & \((262,487,454)\) & \((262,483,454)\) & \((262,483,454)\)\\
+20 & \((327,511,194)\) & \((327,507,194)\) & \((327,507,194)\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Add the first and last triples as tensors in each row. In slot 14 this gives
+\((65,4,454)\), since \(450\oplus4=454\). In slot 19 we get
+\((262,4,454)\). Together these give \((327,4,454)\).
+Slots 18 and 20 together give exactly the same tensor. Hence the
+total change is zero. The new formula belongs to a
+flip component of 64 classes, including its own. Following all
+ordinary flips finds this entire component. The signatures
+separate all 64 classes from the first \(60\,035\). Every one of the \(60\,099\) classes
+now has a route from a source.
+
+For later reference, the reconstruction in \sect{seedmap} labels the
+original class 5000 and the final class 5002. The latter lies outside
+the ordinary closure of the starts.
+
+\paragraph{The same block in local coordinates.}
+Read the original slots of Table~\ref{bridge} in order
+\(14,18,20,19\), with roles \(V,U,W\). The bases for the rule are
+\[
+ (x,y,z)=(4,511,487),\quad (p,q,h)=(65,257,327),\quad
+ (E,F,K)=(450,260,194).
+\]
+Indeed \(65\oplus327=262\) and \(260\oplus194=454\).
+So the four terms have exactly the form in~\eqref{block}. The
+three relations have masks \(3,13,14\), putting us in row 21.
+Substitute these bases into \(\Delta_4\) and restore the role order.
+This gives the middle column. The last flip changes \(7\) to
+\(7\oplus70=65\) and \(256\) to \(256\oplus4=260\).
+The successive patterns are
+\[
+     (3,13,14)\quad\longrightarrow\quad(3,15,15)
+                  \quad\longrightarrow\quad(3,13,14).
+\]
+The first and last expressions even have the same pattern. They
+belong to different triangles of one local tensor. To conclude
+that their \emph{complete formulas} lie in different components we
+used the ordinary traversal, with all nineteen other terms restored.
+
+\subsection{Excluding every exit}\label{closed}
+At all \(60\,099\) representatives, every paired list has rank 23
+and every triple has an independent role. As in \sect{threshold},
+\nref{small} covers all replacements on at most three terms.
+Conversely, every ordinary flip is a two-term replacement. These
+moves give exactly the same components.
+
+For four terms with an independent role, the opposite paired
+products are independent too, so we have a full flattening.
+The scan checks that in each role a factor occurs at most twice. Thus
+\nref{four} gives a route of at most five flips on the four
+positions. This route must also be legal in the complete formula.
+Indeed, the traversal checked every ordered pair sharing a factor
+in every eligible role. All gave legal flips. Once a flip has
+been made, the result is still on the list up to symmetry, so
+the same check applies to the next step.
+
+\begin{table}[!htb]\centering
+\caption{All \(\binom{23}{4}=8\,855\) choices on one representative
+of each class. The last column counts directed replacements ending
+in a different ordinary component.}\label{counts}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Kind of block & Sets of four positions & Crossings\\
+\midrule
+Full flattening & \(532\,101\,862\) & 0\\
+No full flattening, connected & \(72\,509\) & 0\\
+Pattern \((3,13,14)\) & \(1\,516\) & \(4\,548\)\\
+Pattern \((3,15,15)\) & \(758\) & \(2\,274\)\\
+\midrule
+Total & \(532\,176\,645\) & \(6\,822\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Four terms without a full flattening.}
+To find the exceptions, take the
+first three positions in increasing order. In every role where
+they are independent, the fourth factor must lie in their span.
+Where they are dependent, a fourth vector cannot bring the
+dimension to four. This test finds \(74\,783\) exceptions. Their relation masks
+give sixteen of the 49 patterns of \sect{classify}. The restriction
+to sixteen describes which ways of writing a sum actually occur
+inside these complete formulas.
+
+For each of those sixteen patterns we verify rank four and a
+greatest finite distance of at most five from the given expression
+in its own local component (\sect{coverage}). The general bound
+of six in \nref{four} would not suffice. Rank four ensures that
+every alternative of length four is a shortest expression, so the
+local calculation covers every equal-sum replacement.
+
+Fourteen patterns give connected graphs. Both remaining patterns
+give the two triangles in Figure~\ref{twotri}, without projection.
+For every one of these \(2\,274\) blocks,
+align the three local bases with the selected factors using their
+matching relation masks. The map carries all shortest expressions
+onto those for the selected block. Try all three expressions
+in the opposite triangle. Put the other nineteen terms back and
+check the resulting formula. In all \(6\,822\) cases it is legal
+and an explicit symmetry carries it to a listed representative in
+a \emph{different} ordinary component.
+
+Checking all \(6\,822\) destinations proves closure under the
+remaining moves. It also rules out every ordinary detour between
+opposite triangles here, even to a symmetric target. All the crossings can be made
+using \(\Delta_4\) once, with at most one flip on either side.
+
+\subsection{Counting the components}\label{mergers}
+The \(6\,822\) ordered pairs of classes are distinct. Each occurs with
+its reverse. Of the \(3\,411\) undirected edges, many join the same
+two ordinary components. Shrink each component to a point and keep
+one edge per pair of points. The 27 remaining edges give 23 connected pairs
+and two connected triples, leaving 479 isolated points. On the same
+\(60\,099\) classes we therefore obtain
+\[
+\begin{array}{l@{\qquad}rcl}
+\text{Ordinary components}&479+2\cdot23+3\cdot2&=&531,\\
+\text{Components with four-term changes}&479+23+2&=&504 .
+\end{array}\tag*{\qed}
+\]
+
+Of the \(3\,411\) undirected edges, \(3\,267\) have both ends in the first
+530 components. The other 144 reach the extra component. A graft
+can thus change the reach of one start even if the child is
+already in the collection. We chose the collection after examining
+a larger graph. The counts establish neither population frequencies
+nor shortest distances with the larger moves.
+
+\section{Signed grafts and rational inequivalence}\label{signed}
+\subsection{Crossings supplied by the original donors}\label{donors}
+The bridge in Table~\ref{bridge} was binary. For an integer graft,
+the four terms must occur together in a donor with the right signs.
+Use the \(21\,585\) originals as receivers and donors in their
+given coordinates, without reorienting them or reusing children.
+We count single grafts on at most four terms that cross ordinary
+binary components. By \nref{finite}, every such graft changes
+four terms.
+
+Table~\ref{counts} reduces the possibilities to the two patterns
+of Figure~\ref{twotri}. For each original receiver,
+bring all opposite-triangle expressions back to its coordinates by
+inverting its checked alignment with the representative. One
+alignment suffices. It carries the entire set of positions and
+their alternatives bijectively.
+
+There are \(1\,019\) eligible receivers and \(3\,066\) possible
+insertions, counting the choice of positions. For each of the four
+required terms, list every original containing it modulo two.
+Intersect the four lists. The slots in a matching donor are unique
+because its binary terms are distinct. Counting the donor as well
+gives 54 directed matches. Comparing the 729 integer coefficients
+of the two blocks leaves \emph{twenty} crossings.
+
+Those twenty grafts give seventeen distinct signed children after
+we ignore order and allow signs to move between factors of a term
+with their product fixed. Modulo two, they represent fourteen
+classes, all present among the starts. None of these donors
+supplies the extra component by such a graft.
+
+\subsection{Comparison over the rationals}\label{compare}
+For rational equivalence, use~\eqref{action} with
+\(P,Q,S\in\mathrm{GL}_3(\mathbb Q)\). Allow the same six trace-role
+actions and arbitrary term order. Within each term we may also
+scale the three factors by nonzero rationals with product one.
+A rational change of bases need not reduce to an invertible binary
+one. We make the comparisons over \(\mathbb Q\) directly.
+
+\begin{statement}
+\begin{theorem}[Signed children]\label{th:signed}
+Among the seventeen signed children of \sect{donors}, eight
+occur in the ternary inputs of Perminov v1.0 up to term order
+and product-one sign changes. Five more match after a role
+symmetry. The remaining four are pairwise inequivalent over
+\(\mathbb Q\) and inequivalent to all \(21\,585\) inputs under
+the action just defined. All seventeen have binary matches among
+the inputs.
+\end{theorem}
+\end{statement}
+
+Table~\ref{directmatches} gives the eleven grafts accounting for the
+eight direct matches. For the other nine grafts, see Table~\ref{nine}.
+Compare the first and seventh rows of that table. The two children
+match the same input modulo two, but only the first can be
+carried to it over the rationals.
+
+\begin{table}[!htb]\centering\small
+\caption{The nine children left after the eight direct matches.
+Pair the listed slots in order. The candidate is the unique input
+with the child's rational rank pattern. Above the line, the last
+column gives the role order applied to the child. Below it, the
+two counts are for child and candidate, respectively.}\label{nine}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Child & Receiver & Donor & Candidate & Test\\
+\midrule
+\texttt{71ba477e} & \texttt{0d2f18ac} 10,14,22,23 & \texttt{37a534ec} 12,15,22,23 & \texttt{2d64f7c4} & \(VUZ\)\\
+\texttt{7d8b21a7} & \texttt{37a534ec} 12,15,22,23 & \texttt{0d2f18ac} 10,14,22,23 & \texttt{97be9711} & \(UZV\)\\
+\texttt{9cb3bb26} & \texttt{97be9711} 9,14,22,23 & \texttt{5d545e59} 13,14,20,23 & \texttt{37a534ec} & \(UZV\)\\
+\texttt{298e297a} & \texttt{bd8c11b8} 10,14,22,23 & \texttt{7295d6ce} 16,19,20,23 & \texttt{4f6d4bc4} & \(VZU\)\\
+\texttt{4aab5935} & \texttt{7295d6ce} 16,19,20,23 & \texttt{bd8c11b8} 10,14,22,23 & \texttt{dd31be86} & \(UZV\)\\
+\midrule
+\texttt{5bcfc7dc} & \texttt{5d545e59} 13,14,20,23 & \texttt{97be9711} 9,14,22,23 & \texttt{cebbf2d0} & 413, 415\\
+\texttt{6c212fb6} & \texttt{6278cbd0} 12,13,21,22 & \texttt{d5bd72d9} 14,15,21,22 & \texttt{2d64f7c4} & 400, 403\\
+\texttt{c406585d} & \texttt{1f4e605c} 13,14,21,22 & \texttt{d5bd72d9} 14,15,21,22 & \texttt{37a534ec} & 400, 403\\
+\texttt{feb562c2} & \texttt{367417d7} 12,13,21,22 & \texttt{d5bd72d9} 14,15,21,22 & \texttt{7c2cdb39} & 392, 398\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first row gives \(C\) (label \texttt{71ba477e}). Appendix~\ref{maps}
+specifies the file prefixes and signed child identifiers.
+All twenty exchanges can be checked from the original collection alone.
+The completeness of the list also depends on \nref{finite}.
+
+\begin{samepage}
+\par\smallskip\noindent\emph{Computer-assisted proof.}\enspace
+Normalizing signs and sorting terms as in \app{maps} gives eight
+direct matches. In every row of Table~\ref{nine} the partial tensors agree and the
+child satisfies~\eqref{brent} over the integers. Modulo two, the
+two largest groups of the finest separated partition change from
+sizes five and two to five and four, or vice versa. This proves
+separation. In the first five rows, permuting \(U,V,Z\) as shown,
+transposing all three for an odd permutation and reordering gives
+the candidate exactly, without moving signs. Table~\ref{positive}
+gives the maps for all nine, the last four modulo two.
+\par\end{samepage}
+
+\paragraph{Eliminating all but one candidate.}
+Record the three rational matrix ranks of each term.
+Try each of the six role orders on all 23 terms, sort the list
+of triples and take the lexicographic minimum~\cite[Def.~3.2]{perminov}.
+This \emph{rank pattern} is invariant. Sorting within each triple
+would discard information. Computing the pattern for every input
+leaves just the indicated candidate in each row. The last four
+children have distinct patterns, separating them from one another.
+
+\paragraph{A trace invariant.}
+In trace coordinates, multiply the three factors of each term
+in each cyclic order. This gives three lists of matrices,
+\[
+          (U_iV_iZ_i)_i,\qquad(V_iZ_iU_i)_i,\qquad(Z_iU_iV_i)_i .
+\]
+In each list \(L\), count the pairs \(i<j\) with
+\(\operatorname{tr}(L_iL_j)=0\). Add the three counts. We have
+\(3\binom{23}{2}=759\) tests.
+
+Under~\eqref{action}, the first list changes by simultaneous
+conjugation, since
+\[
+       (PU_iQ^{-1})(QV_iS^{-1})(SZ_iP^{-1})
+          =P(U_iV_iZ_i)P^{-1}.
+\]
+The other lists transform by conjugation with \(Q,S\), respectively.
+The three scalings of a term cancel. Role actions permute the lists and may transpose their
+members. Since \(\operatorname{tr}(X^\T Y^\T)=\operatorname{tr}(YX)
+=\operatorname{tr}(XY)\), the total is invariant.
+Berger et al.~\cite[\S4.3, Eq.~(12)]{berger} give the simultaneous
+similarity of the term products. Tichavsk\'y~\cite[Eqs.~(30)--(36)]{tich}
+uses their individual traces. Here we count zero traces of pairwise
+products in all three lists.
+
+Each of the last four rows gives unequal totals, excluding the
+only candidate. For instance, the totals 400 and 403 in row seven
+exclude every rational alignment, whereas a single discrepant pair
+would defeat only a particular alignment. Section~\ref{traceexample}
+locates the three discrepancies in that row.\qed
+
+\subsection{A second separating graft}\label{second}
+Row six of Table~\ref{nine} gives a child \(C'\) (\texttt{5bcfc7dc})
+with no rational match among the inputs. Its binary overlaps are
+again nineteen and the donor distance is three. Its receiver cannot
+reach any copy of \(C'\) even by repeated changes on triples.
+The partition argument now runs in reverse. Section~\ref{secondparts}
+gives the forcing equations and checks all 384 receiver states.
+
+\section{Conclusions and open questions}\label{end}
+For the earlier 950 pairs, flips could always do the work of a graft.
+Here the graft changes what the receiver can reach. The donor needs
+only three flips because it already has the four terms on the
+far side of the gap in Figure~\ref{twotri}.
+
+The local calculation singles out two types that resist all
+three-term changes. Only the unprojected type occurs as a
+crossing in \(\mathcal F\). Outside this family, can the
+nineteen remaining terms ever supply a flip detour between
+opposite triangles of this block in a rank-23 formula?
+A criterion on the background that decides this question
+would connect the local classification to reachability without
+requiring a traversal of the whole component.
+
+Distances do not measure the work of finding donors, testing
+signs or searching a component. Likewise, the four rational
+exclusions concern one collection. Whether these formulas have
+appeared elsewhere remains open here.
+
+\subsection*{Data and code availability}
+\addcontentsline{toc}{section}{Data and code availability}
+Tables~\ref{exchange} and~\ref{parents} specify the first graft in full.
+The ternary inputs come from Perminov's public dataset v1.0~\cite{perminov}
+as specified in \app{maps}. The earlier five-flip witness uses the
+ASCII archive of Heule, Kauers and Seidl~\cite{hks}.
+The earlier manuscripts, certificates and Edition~25 code are
+public~\cite{old}.
+The Version~1 companion includes the verification programs and
+symmetry instructions. See \path{evidence/README.md} for the inputs and commands.\\
+\makebox[5.6em][l]{Archive}\href{https://doi.org/10.5281/zenodo.25458179}{\texttt{doi.org/10.5281/zenodo.25458179}}\\
+\makebox[5.6em][l]{Repository}\href{https://github.com/lclarko/beyond-the-reach-of-ordinary-flips}{\texttt{github.com/lclarko/beyond-the-reach-of-ordinary-flips}}
+
+\subsection*{Contributions and use of AI}
+\addcontentsline{toc}{section}{Contributions and use of AI}
+I proposed combining formulas by grafting and directed the research.
+The equal-sum test arose in discussion with OpenAI Codex.
+In my earlier paper~\cite[Editions 23--25]{old}, I described grafting,
+a pilot comparison and an example requiring five flips. The present
+paper establishes the fixed-length separation, classifies the small
+expression graphs and proves the two-rule theorem.
+
+I used Codex and ChatGPT throughout the work for mathematical arguments,
+searches, software, verification, literature review, drafting, diagrams
+and critical review.
+The signed identification of the printed child, the four rational
+exclusions, the second sharp example, the alignment and field
+arguments and the family defined by the ternary inputs arose
+during an internal AI review in December 2026.
+
+\clearpage
+\appendix
+
+\section{Parent formulas and optimal alignments}\label{data}
+
+\subsection{Signed coefficients of the first pair}\label{coeff}
+For each matrix, the main number encodes the nonzero entries.
+Use weight \(2^{3(i-1)+j-1}\) for entry \((i,j)\). The subscript
+encodes the negative entries, with zero omitted. For instance,
+\(96_{64}=E_{23}-E_{31}\). For binary calculations drop the
+subscripts. The two parent files use \(Z\) as their third factor.
+We have transposed it here to give the ordinary output \(W\).
+
+\begin{table}[!htb]\centering
+\caption{A.~I.~Perminov's \texttt{0d2f18ac} and \texttt{37a534ec}
+in file order. Each row on each side is one complete term. The
+slots in Table~\ref{exchange} specify the child in receiver order.}
+\label{parents}
+\smallskip
+\small
+\setlength{\arraycolsep}{11pt}
+\renewcommand{\arraystretch}{1.06}
+\(\begin{array}{@{}r rrr@{\qquad\quad}rrr@{}}
+\toprule
+ &\multicolumn{3}{c}{\text{Receiver }R}&\multicolumn{3}{c}{\text{Donor }D}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ i& U & V & W & U & V & W\\
+\midrule
+1 & 24 & 130_{2} & 146_{16} & 24 & 130_{2} & 146_{16} \\
+2 & 144 & 56 & 32 & 144 & 56_{16} & 32 \\
+3 & 320 & 256 & 320_{64} & 320 & 256 & 320_{64} \\
+4 & 288 & 448 & 64 & 360 & 128 & 128 \\
+5 & 4 & 65_{1} & 73_{8} & 4 & 65_{1} & 73_{8} \\
+6 & 72 & 7 & 128 & 5 & 1 & 7_{4} \\
+7 & 5 & 1 & 7_{4} & 36 & 73_{1} & 72_{64} \\
+8 & 36 & 73_{1} & 72_{64} & 128 & 292_{4} & 288_{32} \\
+9 & 128 & 292_{4} & 288_{32} & 16 & 146_{2} & 144_{128} \\
+10 & 2 & 8 & 1 & 192 & 260_{4} & 292_{260} \\
+11 & 16 & 146_{2} & 144_{128} & 288 & 320 & 64 \\
+12 & 192 & 260_{4} & 292_{260} & 2 & 292_{36} & 101_{37} \\
+13 & 288 & 128 & 120_{96} & 40 & 128 & 184_{160} \\
+14 & 2 & 37 & 4 & 72 & 135_{2} & 128_{128} \\
+15 & 264_{8} & 128 & 184_{24} & 2 & 300_{36} & 97_{64} \\
+16 & 195_{1} & 5 & 164_{132} & 195_{1} & 5 & 164_{4} \\
+17 & 27_{2} & 16 & 162_{34} & 27_{2} & 16 & 162_{2} \\
+18 & 52_{16} & 137_{1} & 40_{8} & 52_{16} & 137_{1} & 40_{8} \\
+19 & 25 & 19_{1} & 2 & 25 & 19_{1} & 2 \\
+20 & 28_{24} & 129_{1} & 42_{32} & 28_{24} & 129_{1} & 42_{32} \\
+21 & 139_{9} & 21 & 160_{32} & 139_{9} & 21_{16} & 160_{160} \\
+22 & 164 & 265_{8} & 96_{64} & 166 & 265_{8} & 96_{64} \\
+23 & 196 & 257 & 100_{32} & 198 & 257 & 100_{32} \\
+\bottomrule
+\end{array}\)
+\end{table}
+
+\noindent To recover the first insertion, read donor slot 12.
+Its factors are \(x\), \(b_{33}-b_{13}-b_{23}=r-q\) and
+\(-E-F-K\). Factoring a minus sign out of the third factor gives
+the first insertion in Table~\ref{exchange}. With signs included,
+allowing two sign reversals in a term, the parents share eleven
+terms. The child shares nineteen with the receiver and fifteen
+with the donor.
+
+\subsection{The second example in literal coordinates}\label{secondparts}
+The receiver and donor of \(C'\) are \texttt{5d545e59} and
+\texttt{97be9711} respectively. With slots numbered as in the
+original files, the donor reaches \(C'\) by the three flips
+\[
+   \cmd{12}{15}{W}\qquad\cmd{3}{12}{U}\qquad\cmd{12}{13}{V}
+\]
+
+\begin{table}[!htb]\centering\small
+\caption{The two grafts in literal binary coordinates. First moves are
+alternatives at receiver, donor and child. Count rank-one pair
+sums at each indicated endpoint and its neighbors as in \sect{donorpath}.
+Disjoint ranges rule out two flips even up to symmetry.}
+\label{twocases}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccr@{}}
+\toprule
+Child & First moves & Receiver states & Triples tested & Pair counts at donor, child\\
+\midrule
+\(C\)  & \(6,8,8\) & 72  & \(127\,512\) & \(225\)--\(231\), \(215\)--\(222\)\\
+\(C'\) & \(8,6,6\) & 384 & \(680\,064\) & \(223\)--\(229\), \(214\)--\(221\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two ranges in each row of Table~\ref{twocases} are disjoint.
+As in \sect{donorpath}, this proves a lower bound of three even
+with a symmetric destination. Direct comparison gives the two
+nineteen-term overlaps. Section~\ref{overlap} rules out a better
+alignment for either parent.
+
+For the second receiver, repeat the queue calculation of \sect{threshold}.
+The numbers of formulas at distances zero through nine are
+\[
+  1,\ 8,\ 22,\ 36,\ 65,\ 72,\ 76,\ 60,\ 36,\ 8 .
+\]
+All \(384\cdot3=1\,152\) paired lists have rank 23 and each of
+the \(680\,064\) triples has an independent role. Hence repeated
+changes on triples cannot escape here either. These path checks
+need just the two original formulas. Excluding \(C'\) over
+\(\mathbb Q\) needed the entire ternary set.
+
+In \(C'\) of \sect{second}, the parts of size greater
+than one are \(I'=\{3,4,10,12,15\}\) and \(J'=\{13,14\}\).
+The latter terms are \((8,1,8)\) and \((8,4,37)\) in ordinary masks.
+Test the three role spans of each part against those of every other
+part, including the sixteen singletons. All intersections are zero.
+
+In its receiver, \(U_3=U_{12}\) and \(V_{12}=V_{15}\) force
+\(3,12,15\) together. Then
+\(W_3+W_{12}+W_{15}=W_4=128\) and \(U_4+U_{15}=U_{10}=384\)
+force the rest of \(I'\). Also \(W_8=W_{13}\), \(U_{13}=U_{14}\)
+and \(V_8+V_{13}+V_{14}=V_9=292\) force \(8,9,13,14\) together.
+These sizes are incompatible. The direction is reversed from the
+first example. A path to a symmetric copy of \(C'\) could be
+reversed and transported to a path from \(C'\) to a symmetric
+copy of its receiver, which the partition excludes.
+
+\subsection{Uniqueness of the best alignments}\label{overlap}
+Cancelling twenty terms settles the bound for the receiver
+(Corollary~\ref{sharp}). For the donor, a route to the child
+already exists. A direct subset comparison treats both parents
+and also establishes uniqueness.
+
+\begin{statement}
+\begin{proposition}[Four optimal alignments]\label{prop:overlap}
+In either example let \(P\) be either parent and \(T\) its child.
+For every \(g\in G\), comparing whole binary terms without order,
+\[
+    |P\cap gT|\le 19,\qquad |P\cap gT|=19
+         \ \Longrightarrow\ g=\mathrm{id}.
+\]
+\end{proposition}
+\end{statement}
+
+\begin{proof}
+In each formula, choose four
+positions to omit in all \(\binom{23}{4}=8\,855\) ways. Among the
+remaining nineteen terms, for each pair record
+\[
+  \big(\rank(U_i+U_j),\rank(V_i+V_j),\rank(W_i+W_j)\big).
+\]
+Sort the 171 triples. Minimize this list over the six common role
+permutations. All ranks here are binary. An alignment must preserve
+this signature by invariance of rank under transpose and invertible
+left and right multiplication.
+
+\begin{table}[!htb]
+\centering
+\caption{Exactly one pair of matching signatures in each comparison.
+Omit the slots shown. The remaining two sets agree literally.}\label{omit}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Child & Start & Parent omissions & Child omissions\\
+\midrule
+\(C\)&Receiver&10,14,22,23&10,14,22,23\\
+\(C\)&Donor&4,11,13,14&4,6,13,15\\
+\(C'\)&Receiver&13,14,20,23&13,14,20,23\\
+\(C'\)&Donor&3,12,13,15&3,4,12,15\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent A larger overlap would give several matching pairs of
+nineteen-subsets. For equality, \(g\) must stabilize the common set
+in Table~\ref{omit}. Label a term by its individual rank triple and
+the sorted list of ranks of its factorwise sums with each term of the
+set, including itself. In all four cases the nineteen labels differ,
+and only the identity role permutation preserves their set. Thus
+every term is fixed. Each factor is determined by its simple tensor
+over \(\F\), and in each role the nineteen factors span all nine
+dimensions. Each linear action is therefore the identity.
+\end{proof}
+
+\section{The obstruction over an arbitrary field}\label{fields}
+
+The binary proof for \(R,C\) uses equality of \(V_9,V_{10}\)
+in the child. Both have support mask 292, but their negative
+masks are 4 and 36 respectively. The coefficients of \(b_{23}\)
+have opposite signs. We replace this equality by a rank condition.
+
+\begin{statement}
+\begin{proposition}[Mixing along a shared line]\label{prop:field}
+Consider the signed formulas \(R\) and \(C\) over
+\emph{any} field. Suppose that on two terms with a proportional
+factor, we may first make it equal by redistributing scalars, then
+mix the other two lists by any invertible two-by-two matrix and
+its inverse transpose. These operations preserve the sum and both spans. Keep 23 distinct nonzero summands. Allow reordering, product-one rescaling, the three invertible
+basis changes and all six trace-role symmetries over that field.
+Even with this freedom, no sequence carries \(R\) to \(C\).
+\end{proposition}
+\end{statement}
+
+\begin{proof}
+As in \sect{partition}, a nonzero intersection is necessary for
+a shared line. With the two proportional factors made equal, the
+paired lists \(B_0,C_0\) of the other factors, written as columns,
+become \(B_0H,C_0H^{-\T}\) for an invertible \(2\times2\) matrix
+\(H\). This preserves \(B_0C_0^\T\) and both column spaces.
+Consequently the separated groups persist, with their role spans
+carried along by any symmetries.
+
+Let \(e_m\) be the coordinate vector with one-bit mask
+\(m\). The partition of \(R\) still works. Two one-dimensional spans now meet away from zero exactly when
+their generators are proportional. Nonzero scalings leave the
+spans unchanged. In the first role,
+\(I=\{3,4,6,13,15\}\) uses only bits \(8,32,64,256\), and
+\(J=\{10,14\}\) uses only bit \(2\). In the next two roles,
+\(I\) spans \(e_{64},e_{128},e_{256}\) and one more vector,
+respectively
+\[
+     e_1+e_2+e_4,\qquad e_8+e_{16}-e_{32}.
+\]
+The corresponding \(J\) bases are \(e_8,e_1+e_4+e_{32}\)
+and \(e_1,e_4\). The pairs of spans meet trivially. In each role,
+the sixteen singleton supports are distinct and outside the listed
+spaces. For example, in the second role a vector of the \(I\) span
+uses either all of the bits \(1,2,4\) or none of them.
+Here is a short test in every role. Use the four allowable
+first-role bits of \(I\) as separate generators of a superspace.
+For each other span use the displayed basis. Within each list, the
+supports of these generators are disjoint. Thus the support of a
+nonzero combination is precisely the union of a nonempty selection
+of those supports. None of the resulting masks is a singleton
+part's mask in that role. These tests survive every characteristic.
+
+Now retain a little more information about \(J\). In its third
+role, the entire two-dimensional span consists of matrices of rank
+at most one, since only the first row is used. Having \emph{some}
+two-dimensional role span with this property for the size-two part
+survives every permitted operation.
+
+In \(C\), the signed equalities \(U_4=U_{13}\), \(V_{13}=V_{15}\),
+\(W_4+W_{13}+W_{15}=W_6\) and \(U_6+U_{15}=U_3\) force all of
+\(I\) together. Then \(U_{10}=U_{14}\) forces the other pair.
+Its first span has dimension one. Both \(V_{14}\) and \(W_{14}\)
+have determinant \(+1\) on rows \(1,2\) and columns \(1,3\).
+Neither of those spans has the required property.
+\end{proof}
+
+The argument makes no reduction of a rational basis change modulo
+two. It concerns the first receiver and child. The donor distance
+and the theorem on repeated three-term changes remain binary results.
+
+\section{A structural proof of the three-term bound}\label{odd}
+
+We now prove \nref{threshold} without listing the 72 formulas.
+The choice of positions can change after every replacement. In a
+separated partition, a flip preserves more than the spans of each
+group. It also preserves that group's tensor. We will use this
+extra information to control every triple within the five-term
+group \(I=\{3,4,6,13,15\}\).
+
+\subsection{Parity of contraction ranks}\label{parity}
+Work over \(\F\). Recall from \sect{low} that the factors
+of a shortest expression span the supports of its tensor.
+
+\begin{statement}
+\begin{lemma}\label{lem:odd}
+Let \(T\) have support dimensions \((d,k-1,k-1)\) with \(d\ge3\).
+Suppose \(T\) has a length-\(k\) expression. Write \(A_0\) for its
+first support. For a functional \(f\) on \(A_0\), the contraction
+\(T(f)\) is a matrix. Form the integer
+\[
+              \sigma(T)=\sum_{f\in A_0^*}\rank T(f).
+\]
+If this sum is odd, the expression is shortest, and in \emph{every}
+length-\(k\) expression each triple is independent in at least one
+role.
+\end{lemma}
+\end{statement}
+
+\begin{proof}
+Either of the last two supports requires at least \(k-1\) terms.
+With exactly \(k-1\), the last two lists would both be bases.
+Each contraction in those bases would be diagonal. Each nonzero
+first factor contributes 1 to the rank on exactly \(2^{d-1}\)
+functionals. Thus the sum would be even.
+
+Now take any shortest expression of length \(k\). If a triple is
+dependent in each of the last two roles, it spans exactly a plane
+in each. The other \(k-3\) factors must form a basis of a
+complement in each role to reach dimension \(k-1\).
+In these bases, every contraction is block diagonal. The triple
+contributes a two-by-two block. Each other term gives a scalar block
+whose ranks again sum to an even number. If the triple were also
+dependent in the first role, the two-by-two block would depend
+only on the restriction of \(f\) to a proper subspace of \(A_0\).
+Each restriction occurs an even number of times. The total could
+not be odd.
+\end{proof}
+
+\paragraph{The five terms of \(I\).}
+In each role, take the first independent occurrences as a basis,
+in order \(3,4,6,13,15\). In these local coordinates the masks are
+\[
+   (1,1,1),\quad(2,2,2),\quad(4,4,4),\quad(2,8,8),\quad(5,8,14).
+\]
+For a functional with values \(a,b,c\), the contraction has row
+masks \(a,\,2b,\,4c,\,8b\oplus14(a+c)\). Compute \(a+c\)
+modulo two. Here \(\oplus\) denotes bitwise exclusive or.
+\[
+\begin{array}{c@{\qquad}rrrrrrr}
+ a+2b+4c\ \text{as an integer}&1&2&3&4&5&6&7\\
+ \text{Matrix rank}&2&2&3&2&2&2&4
+\end{array}
+\]
+All seven contractions are nonzero, so the first support has
+dimension three. The last rank forces both other supports to have
+dimension four. The sum is \(2+2+3+2+2+2+4=17\). It matters that we used the dual
+of the support. In the ambient nine-dimensional space each
+restriction would occur 64 times, hiding the odd sum.
+
+Consequently \(I\) is shortest and has the triple property in
+every shortest expression. Group \(J=\{10,14\}\) is shortest too.
+Its last two lists are independent and its first factor is common,
+so its sum is a vector times a rank-two matrix. All remaining groups
+are singletons.
+
+\subsection{Three different groups}\label{direct}
+The separated partition of \sect{partition} controls two groups at
+a time. For three different groups, we need their spans to form a
+direct sum in at least one role. We can prove this with nineteen
+pairs of masks.
+
+For each group except \(I\), pair every nonzero first-role vector
+\(u\) in its span with every nonzero third-role vector \(w\) in its
+span. There are sixteen singleton pairs and three from \(J\),
+namely \((2,1),(2,4),(2,5)\). Write \(b(m)\) for the number of
+set bits in \(m\) and \(\mathbin{\&}\) for bitwise intersection.
+Directly from the printed parents, check that
+\begin{align*}
+ b(u\mathbin{\&}150)+b(w\mathbin{\&}288)&\equiv1\pmod2
+         &&\text{on all nineteen pairs},\\
+ (u,w)&\longmapsto(u\mathbin{\&}151,w\mathbin{\&}7)
+         &&\text{is injective on them}.
+\end{align*}
+The second map vanishes on the first and third spans of \(I\).
+To see why its second coordinate helps distinguish pairs
+outside \(I\), take slots 9 and 12. Their pairs
+\((128,288),(192,292)\) have images \((128,0),(128,4)\).
+
+If three groups failed directness on both those roles, each role
+would have a zero sum of three vectors, one from each group, all
+nonzero by pairwise separation. Pair by group. Without \(I\), the
+first test gives a linear functional taking value 1 on three pairs
+that sum to zero. With \(I\), the second test gives two equal
+images among the nineteen. Both are impossible.
+
+\subsection{Preservation under successive replacements}\label{stable}
+Suppose each group is still a shortest expression for its original
+tensor and still has its original spans. We have just seen that
+this is true at the start. We apply \nref{small}
+to a selected block \emph{in isolation}, then check separately that
+the other terms do not obstruct the path.
+
+\begin{enumerate}
+\setlength{\itemsep}{3pt}
+\item For three terms in one group, the odd sum gives an independent
+role. The opposite paired products are independent by minimality of
+that group.
+\item For two terms in one group and a third elsewhere, take a
+role where the two differ. The third factor is outside their span.
+The opposite paired products of the two are independent by
+minimality. Every matrix in their span has column space in the
+corresponding group span. The third paired product has a nonzero
+column outside that space, by separation.
+\item For terms in three different groups, use the direct role
+just proved. On the opposite two roles no two terms share a factor.
+A sum of two paired products therefore has rank two and cannot equal
+the third. The three paired products are independent.
+\end{enumerate}
+
+For a pair of terms, choose a role where they differ. The opposite
+paired products are independent by minimality within a group or
+by separation across groups. A single term is fixed by its sum.
+Thus we have a full flattening whenever one is needed.
+
+The theorem gives a path on the selected positions in isolation.
+Restore the background. The first flip has to be within a
+single group because of the shared factor. It preserves that group's
+tensor and spans. A zero term could be dropped and a duplicate pair could be
+cancelled. Either would shorten the group's expression. A collision across groups contradicts
+separation. Hence the flip is legal, and the same reasoning applies
+to the next flip. At the end, the group tensors, lengths and spans
+are all intact. We can start again with any choice of positions.\qed
+
+Only the individual groups had to be shortest. No step assumed
+that 23 is the rank of the multiplication tensor. The direct-sum
+test concerns three groups at a time and uses stable spans. The
+odd-sum test concerns all shortest expressions of one fixed
+five-term tensor. This combination replaces the search over
+72 literal vertices for \(R\). For the second example,
+\sect{secondparts} uses the 384-state enumeration.
+
+\section{Expression graphs and distance calculations}\label{four}
+
+\subsection{A direct classification in rank three}\label{three}
+\begin{statement}
+\begin{proposition}\label{prop:three}
+In a binary three-factor expression graph of rank three,
+connected vertices are at distance at most three.
+The sole disconnected type has three isolated vertices.
+\end{proposition}
+\end{statement}
+
+\par\smallskip\noindent\emph{Proof.}\enspace
+If a flattening is full, \nref{small} applies.
+Otherwise the supports have dimension two by \sect{low}.
+In each plane take a basis \(a,b\) and write \(c=a+b\).
+As in~\eqref{delta-three}, \(abc=a\otimes b\otimes c\).
+
+\paragraph{No factor repeats in any role.}
+Choose the three bases to write the expression as
+\(aaa+bbb+ccc\). Each nonzero functional in any role selects
+exactly two terms. Their opposite products sum to a rank-two
+matrix. Therefore no other expression can repeat a factor,
+since a functional killing it would leave at most one term.
+
+Order the first factors as \(a,b,c\). The paired matrices in
+another expression must be \(aa+H,bb+H,cc+H\) for the same
+matrix \(H\). Indeed, the three differences sum to zero when
+weighted by \(a,b,c\), whose only nonzero relation uses all three.
+A rank-one \(H\) cannot share a factor with all of \(aa,bb,cc\).
+It remains to consider an invertible \(H\), with \(\det H=1\).
+The~equations \(\det(H+aa)=\det(H+bb)=0\) force its diagonal
+entries to be one. Its off-diagonal entries must differ, since
+\(\det(H+cc)=0\). Including \(H=0\), we obtain
+\[
+      aaa+bbb+ccc,\qquad abc+bca+cab,\qquad acb+bac+cba.
+\]
+Each is isolated. The opposite cycles on the last two planes
+carry each expression to the next.
+
+\paragraph{A factor repeats.}
+Put this role first and write \(T=aM+bN\), where \(N\) has rank
+one. Both \(M\) and \(M+N\) are invertible. Otherwise either this
+display or \(T=a(M+N)+cN\) would use at most two terms.
+Choose bases making \(N=aa\). Subtracting the two unit
+determinants gives \(M_{22}=0\), hence \(M_{12}=M_{21}=1\).
+Take \(b+M_{11}a\) as the new second basis vector in the first
+role and rename it \(b\). Now
+\[
+                       T=aab+aba+baa .
+\]
+In each role, exactly one nonzero functional gives a rank-one
+matrix. It kills \(a\) and gives \(aa\). Every expression must
+repeat a factor somewhere by the preceding case. The factor must
+be \(a\), since killing it leaves one term. Thus every expression
+contains one of \(baa,caa\) or one of their cyclic rotations.
+
+\paragraph{The ten vertices in the connected case.}
+Fix any of these six terms. With \(baa\) fixed, the other terms
+split \(a(ab+ba)\). With \(caa\) fixed, they split
+\(a(aa+ab+ba)\). Both matrices have rank two. Rotate for the
+other four choices. In each case the two remaining terms share
+\(a\) in the indicated role and give the three possible splits
+of a rank-two matrix. They form a triangle under flips.
+
+To see how these triangles meet, change an even number of the
+three occurrences of \(b\) in \(aab+aba+baa\) to \(c\). Each change
+adds \(aaa\), so all four rows below have the same sum.
+\begin{table}[!htb]\centering
+\caption{Four vertices of the rank-three graph. Each pair of rows
+has one common entry. Keeping that entry fixed gives an edge and
+one more vertex on the same triangle.}\label{core}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Vertex & Last role varies & Middle role varies & First role varies\\
+\midrule
+\(P\) & \(aab\) & \(aba\) & \(baa\)\\
+\(Q\) & \(aac\) & \(aca\) & \(baa\)\\
+\(R\) & \(aac\) & \(aba\) & \(caa\)\\
+\(S\) & \(aab\) & \(aca\) & \(caa\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Any two rows share one of the six terms and hence
+are adjacent. They form a complete graph on four vertices.
+For instance, keeping \(baa\) fixed on the edge \(PQ\), the three
+splits are
+\[
+           ab+ba=ac+ca=bc+cb.
+\]
+Thus the third vertex of this triangle is \(\{baa,abc,acb\}\).
+Each equality follows by expanding \(c=a+b\).
+
+To count the additional vertices, observe that two of the six
+special terms with their exceptional factor in
+the same role sum to \(aaa\), contradicting minimality if both
+occurred. Two in different roles determine one of the four rows
+and force the third term. Thus the third vertex of each triangle
+has exactly one special term, so all six such vertices are
+distinct. Every flip uses a repeated factor and therefore leaves
+a special term fixed. Each extra vertex has only the two ends of
+its edge as neighbors. Two extra vertices on disjoint edges have
+distance three, and all other distances are at most three.\qed
+
+\subsection{Distances with a full flattening in rank four}\label{fullcalc}
+Record the factors opposite a chosen independent role in order of
+first independent occurrences. For example, a list \(p,q,p+q,h\)
+with \(p,q,h\) independent has masks \(1,2,3,4\). For a pair of
+such lists take the four outer products in matching positions and
+require independence.
+
+Use a different set of masks for subsets of these four products,
+so \(1,2,4,8\) name the starting basis. Among the fifteen nonzero masks, keep those selecting
+a rank-one sum. List all independent four-subsets of those masks. In a breadth-first search, keep the other three
+elements when replacing a mask \(a\) by \(a\oplus b\) for another
+basis member \(b\). Check that the new mask still has matrix rank
+one in the original product coordinates. This tests precisely the
+flips on the chosen four terms.
+
+\begin{table}[!htb]\centering
+\caption{Greatest distance from each normalized starting basis at rank four.}\label{ecc}
+
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Greatest distance &0&1&2&3&4&5&6\\
+\midrule
+Starting pairs of lists &36&96&36&56&144&80&2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The entries total 450 ordered pairs of lists, with
+\(14\,364\) bases across these starts. They count a distinguished
+independent role and do not remove repetitions from different
+orders of the four terms. In the two common-factor cases, all
+fifteen nonzero masks are allowed and \(\{7,11,13,14\}\) is six
+steps away. Compare the four-wire result of Webster et
+al.~\cite[Table~1]{cnot}.
+
+\subsection{Sharpness of the five-flip bound}\label{prescribed}
+The five-flip bound in the full-flattening case without a common
+factor is sharp. An earlier pair~\cite[\S6]{old} attains it even if
+all other positions become available and the target can be changed
+by symmetry. This is one of the four extremal pairs in the earlier
+comparison~\cite[\S\S5--6]{old}. We recheck this witness only.
+
+In the \href{http://www.algebra.uni-linz.ac.at/research/matrix-multiplication/schemes-tab.tgz}{ASCII tables}
+of Heule, Kauers and Seidl~\cite{hks}, take receiver
+\texttt{i47w257c358i-000.tab} and donor
+\texttt{i32w263c369i-000.tab}. Take \(x=a_{32}, y=a_{33}\),
+\(E=E_{32}, F=E_{33}\) and
+\[
+ p=b_{11}+b_{12}+b_{31}+b_{32},\qquad q=b_{21}+b_{22},\qquad
+ r=b_{23},\qquad s=b_{13}+b_{33}.
+\]
+
+\begin{table}[!htb]\centering
+\caption{The four terms for the earlier pair. Slots agree between the
+parent files. The two columns sum to \((xq+yp)E+(xr+ys)F\).}\label{five}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Slot & Removed & Inserted\\
+\midrule
+14 & \(x(p+q)E\) & \(xq(E-F)\)\\
+17 & \((x-y)(p+r)F\) & \((x-y)(q+r)F\)\\
+20 & \(-(x-y)p(E+F)\) & \(y(p+q+r+s)E\)\\
+23 & \(y(r+s)F\) & \(-y(q+r+s)(E-F)\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Modulo two, the three span dimensions are \(2,4,2\).
+The four products on the first and third roles are independent.
+Keeping the slot labels fixed during the moves, apply
+\[
+ \cmd{17}{20}{U}\quad\cmd{14}{20}{W}\quad\cmd{14}{23}{U}
+ \quad\cmd{17}{20}{U}\quad\cmd{20}{23}{W}.
+\]
+The final terms in slots \(14,17,20,23\) are the inserted terms
+from slots \(20,17,14,23\), respectively. This is the literal child, since term order is immaterial.
+
+\paragraph{A lower bound with the background available.} A path of length
+at most four between classes exists exactly when the two literal
+balls of radius two, each including its center, contain a pair of
+equivalent formulas. Lift from each end to a middle class. Conversely,
+apply the alignment at that class to the entire reversed second path.
+
+For each formula and each pair \(i<j\), let \((a,b,c)\) be the
+three binary matrix ranks of factorwise sums as in \sect{overlap}.
+The two totals
+\[
+                 \sum_{i<j}(a+b+c),\qquad \sum_{i<j}abc
+\]
+are invariant under \(G\). Exhaust both balls using all 23 positions.
+Their 65 and 61 vertices give 63 and 60 distinct pairs of totals,
+respectively, with no common pair. Even with all 23 slots free, five flips are necessary. On the four chosen positions alone, the 81 states
+from the receiver lie in layers \(1,4,11,29,32,4\).
+
+For comparison, nineteen common terms also occur at literal
+distance two in Heule, Kauers and Seidl~\cite[Fig.~1]{localhks}.
+In their displayed coordinates, flip rows 20 and 21 on their
+common third factor and rows 22 and 23 on their common second
+factor. A single flip could not change all four terms.
+
+\subsection{Rank four without a full flattening}\label{deficient}
+The relation masks of \sect{classify}
+represent kernels of maps from \(\F^4\) onto the spans of the
+four factors. Equal kernels give isomorphisms on these spans.
+Use one common order for the four columns before sorting the roles.
+From 82 patterns with independent paired products, the
+shorter-expression test leaves 49. For each target \(T\), make a
+table of all unordered pairs of distinct nonzero simple tensors
+in \(\F^3\otimes\F^3\otimes\F^3\) indexed by their sum.
+For a pair sum \(A\), look up \(T+A\) in the same table.
+A repeated term in the resulting four terms would shorten the sum,
+already excluded. Sort the terms to count the three pairings only
+once.
+
+For each expression, take both orders of each flippable pair in
+every eligible role. A search from every vertex gives component
+sizes and diameters.
+We run exactly the same calculation on the representatives printed
+in Table~8 of Bremner and Hu~\cite{bh}. The sets of expression
+patterns match individually. The row numbers below are identifiers
+from that table. The graphs are on actual expressions before
+taking any quotient.
+
+\begin{table}[!htb]\centering
+\caption{Graphs for the rank-four rows of Bremner and Hu. Diameters are within components.}\label{orbits}
+
+\small
+\begin{tabular}{@{}rrr@{\qquad}rrr@{\qquad}rrr@{}}
+\toprule
+Row & Sizes & Diam. & Row & Sizes & Diam. & Row & Sizes & Diam.\\
+\midrule
+12 & 63 & 6 & 18 & 10 & 3 & 24 & 8 & 3\\
+13 & 1 & 0 & 19 & 30 & 5 & 25 & 16 & 4\\
+14 & 80 & 5 & 20 & 22 & 5 & 26 & 1 & 0\\
+15 & \(3\times1\) & 0 & 21 & \(2\times3\) & 1 & 27 & 1 & 0\\
+16 & \(2\times3\) & 1 & 22 & 1 & 0 & 28 & 3 & 1\\
+17 & \(3\times3\) & 1 & 23 & 1 & 0 & 29 & 1 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The notation \(t\times n\) means \(t\) components, each
+of size \(n\) and of the indicated diameter. A single size means
+the graph is connected. Row 12 has support dimensions \(2,3,3\)
+and diameter six even without a common factor. This explains why
+the bound of five in \nref{four} requires a full flattening.
+
+\subsection{Incidences across components}\label{incidences}
+For each of the four disconnected rows, count pairs of expressions
+in different components sharing a term. In rows 15 and 17 there
+is exactly one such pair per pair of components. In rows 16 and
+21 there are none. In the former two rows, cancellation of the
+common term leaves an instance of~\eqref{delta-three}, as proved
+in \sect{join}.
+
+Use three-dimensional ambient coordinates with basis masks
+\(1,2,4\) in each role. One expression for each of rows 15 and 17 is
+\[
+ \begin{array}{rl}
+ 15 & (1,1,1),\ (2,2,2),\ (3,3,3),\ (4,4,4),\\
+ 17 & (3,1,1),\ (3,2,2),\ (1,4,4),\ (2,5,5).
+ \end{array}
+\]
+The first row displays the diagonal triple with a fourth term.
+In row 17, the first-role factors span only a plane.
+A flip on the first two terms moves within a triangle. To cross to another one we need the shared term at
+the appropriate endpoint.
+
+Row 21 is the type of~\eqref{block}. Table~\ref{sixmasks}
+makes the difference between expressions and patterns explicit.
+In the first row, a flip replacing \(p\) by \(p+q\) gives the
+third row and changes the pattern. Reversing the operands gives
+the second row and preserves the pattern. The two triangles have
+the same set of patterns.
+
+\begin{table}[!htb]\centering\small
+\caption{The six vertices of Figure~\ref{twotri}, in the local
+masks of~\eqref{delta-four}. Each row is a complete expression.
+Horizontal rules separate components.}\label{sixmasks}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Split & Pair with first factor \(x\) & Remaining pair & Pattern\\
+\midrule
+\(M\) & \((1,1,1),(1,2,2)\) & \((2,4,4),(4,5,6)\) & \((3,13,14)\)\\
+\(M\) & \((1,1,3),(1,3,2)\) & \((2,4,4),(4,5,6)\) & \((3,13,14)\)\\
+\(M\) & \((1,2,3),(1,3,1)\) & \((2,4,4),(4,5,6)\) & \((3,15,15)\)\\
+\midrule
+\(M'\) & \((1,1,5),(1,7,2)\) & \((3,4,4),(5,5,6)\) & \((3,13,14)\)\\
+\(M'\) & \((1,1,7),(1,6,2)\) & \((3,4,4),(5,5,6)\) & \((3,13,14)\)\\
+\(M'\) & \((1,6,5),(1,7,7)\) & \((3,4,4),(5,5,6)\) & \((3,15,15)\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Projection and lifting of the four-term identity}\label{projection}
+\subsection{The projected tensor}\label{penciltype}
+Under~\eqref{proj}, the two first-role slices of~\eqref{block}
+are \(M+N,M+O\). In the bases
+\((p,q,h)\) and \((E,F,K)\) they span
+\[
+ \left\langle I_3,\begin{pmatrix}0&1&1\\0&0&0\\0&1&0\end{pmatrix}\right\rangle .
+\]
+Indeed \(M+N=I_3\), and the other displayed matrix is \(N+O\).
+Its square is nonzero and its cube zero. Thus we obtain the pencil
+\(o_{16}\) of Lavrauw and Sheekey~\cite[\S3.2]{pencil}.
+The classification here concerns the graph of expressions
+of this known tensor. The label 16 in Bremner and Hu's Table~8~\cite{bh}
+comes from a separate classification.
+
+In Table~\ref{sixmasks}, change the first-role masks
+\(1,2,4,3,5\) to \(3,1,2,2,1\), respectively. The resulting
+six expressions are distinct. A complementary-pair enumeration
+as in \sect{deficient} gives exactly those six and no shorter
+expression. Testing the fifteen unordered pairs for a flip gives
+the three edges within each half and none between halves.
+No term occurs on both sides of the dividing line, before or
+after projection. This verifies the claimed graph isomorphism.
+It does not identify the tensors by invertible maps, since their
+support dimensions are \(3,3,3\) and \(2,3,3\).
+
+\subsection{Maximal support of a lift}\label{lift}
+Motivated by the third minimality condition in
+Moosbauer~\cite[Def.~4.16]{thesis}, take two
+shortest expressions for \(T\) of length \(k\). Ask for a source
+identity of the same length mapping to them by a common linear map
+in each role. We measure actual supports, so adding unused ambient
+coordinates does not count.
+
+\begin{statement}
+\begin{proposition}\label{prop:lift}
+Flatten on the first role. Let \(J\) be the contraction image
+of \(T\), and \(L,L'\) the two spans of paired products.
+Maximizing this role alone, the largest first support dimension
+of a source is \(\dim(L\cap L')\).
+\end{proposition}
+\end{statement}
+
+\begin{proof}
+For the upper bound, a source has rank at most \(k\) by its
+expression and at least \(k\) since its linear image has rank
+\(k\). On either side, the \(k\) independent paired products map
+to \(k\) independent products. Thus the map on the paired roles
+is injective on their span. In particular, it embeds the source's
+contraction image in \(L\cap L'\).
+
+To attain the bound, extend a basis of \(J\) to a basis of
+\(L\cap L'\). For each added
+matrix, append a coordinate to the first factors, using the two
+expansions of that matrix in the paired bases. The new slices agree
+and are independent modulo \(J\). Dropping the new coordinates
+recovers the original identity.
+\end{proof}
+
+In the unprojected rule, look at the inserted term
+\(x(p+q+h)(E+F+K)\). When the first role is singled out, its
+paired matrix has a nonzero entry at \(qE\), where every removed
+matrix vanishes. Singling out the other roles gives the same
+argument at \(xK\) and \(xh\), respectively. On each role, two distinct four-dimensional spaces contain
+the same three-dimensional image. Their intersection has dimension
+three, so no support can be enlarged. In the
+projected identity, adjoining \(M\) to the two first slices restores
+the original three-dimensional image.
+
+\section{Source conventions and signed comparisons}\label{maps}
+\subsection{Original files and child identifiers}\label{identifiers}
+The nine comparisons in Table~\ref{nine} do not require the
+graph construction in \app{rebuild}. Each positive comparison
+can be checked on a child and one input. Excluding all rational
+matches also requires the rank patterns of the whole ternary set.
+We use Perminov's dataset v1.0~\cite{perminov},
+revision \texttt{500c2942cf213d8506a9be76118d3c8d06ba5c05}.
+
+In \path{dataset.json}, take exactly the
+\(21\,585\) entries with ring \texttt{ZT}. Use the \texttt{schemes}
+directory, the index key as subdirectory and the given filename plus
+\texttt{.json}. Read the triples as row-major \(U,V,Z\) and set
+\(W=Z^\T\). In the ordinary coordinates \(U,V,W\), a term contributes
+\(\langle U,A\rangle\langle V,B\rangle W\). Use slots in file order,
+numbered from one. The prefixes of the original names are unique
+among the selected files. The child prefixes abbreviate hashes of
+the sorted signed terms with a fixed placement of signs.
+
+For each term in ordinary coordinates, choose signs so the first
+nonzero entries of \(U,V\) in row order are both negative. Give
+\(W\) the compensating sign. Encode \(-1,0,1\) by the bytes
+\(0,1,2\), respectively. Concatenate the row-major entries of
+\(U,V,W\) in that order. Sort the 23 resulting strings of length
+27 lexicographically. Equality of these lists tests equality of
+signed presentations up to order and sign placement.
+
+To reproduce a child identifier, place the following three ASCII
+strings before the concatenated term records, in the order shown.
+Terminate each string with one zero byte.
+\begin{center}
+\small\texttt{atoe.scheme-identity.v1}\qquad
+\texttt{term}\qquad\texttt{3,3,3,23,Z,row-major}
+\end{center}
+\noindent The child labels give the first eight hexadecimal
+digits of SHA-256 of the resulting bytes. All comparisons above
+use the coefficients themselves.
+
+\subsection{Maps to the original formulas}\label{positive-maps}
+In each row of Table~\ref{positive}, take the
+child in trace coordinates \(U,V,Z\), permute as shown, then transpose
+all three matrices if the permutation is odd. For the resulting triple
+\(A,B,C\), read the entries at positions
+\[
+       A_{p_i q_j},\qquad B_{q_i s_j},\qquad C_{s_i p_j}
+                 \qquad(1\le i,j\le 3)
+\]
+to obtain the three new entries at \((i,j)\). For instance, \(132\)
+reads the first, third and second coordinates in that order.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Maps from children to original inputs. Above the rule, signs
+agree exactly. Below it, the maps work modulo two.}\label{positive}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Child & Original & Order & \(p\)&\(q\)&\(s\)\\
+\midrule
+\texttt{71ba477e}&\texttt{2d64f7c4}&\(VUZ\)&123&123&123\\
+\texttt{7d8b21a7}&\texttt{97be9711}&\(UZV\)&123&123&123\\
+\texttt{9cb3bb26}&\texttt{37a534ec}&\(UZV\)&123&123&123\\
+\texttt{298e297a}&\texttt{4f6d4bc4}&\(VZU\)&123&123&123\\
+\texttt{4aab5935}&\texttt{dd31be86}&\(UZV\)&123&123&123\\
+\midrule
+\texttt{5bcfc7dc}&\texttt{cebbf2d0}&\(VUZ\)&132&321&123\\
+\texttt{6c212fb6}&\texttt{2d64f7c4}&\(ZUV\)&213&231&132\\
+\texttt{c406585d}&\texttt{37a534ec}&\(UZV\)&132&231&213\\
+\texttt{feb562c2}&\texttt{7c2cdb39}&\(UZV\)&231&321&231\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent For the first row, the original slots in transformed child order are
+\[
+ 1,10,2,3,4,5,6,7,8,12,9,11,13,17,15,16,14,18,19,21,22,20,23.
+\]
+Matching the transformed terms determines every bijection uniquely,
+since all terms are already distinct modulo two.
+For \texttt{6c212fb6}, first place \(Z,U,V\) in that order.
+For example, the new top left entry of the first factor is the
+old \(Z_{22}\), from the first digits of \(213\) and \(231\).
+
+\subsection{The three trace discrepancies}\label{traceexample}
+Align \texttt{6c212fb6} with \texttt{2d64f7c4} by the binary map
+in Table~\ref{positive}. In trace coordinates, permute the roles to
+\(Z,U,V\) and read the three index sets in orders \(213,231,132\),
+respectively, keeping the signs. Order by the matching input slots. In the list
+\((U_i V_i Z_i)_i\) of \sect{compare}, matrix 3 has only its
+first column nonzero. To take the trace of
+its product with matrix 16 we need only that column and the first
+row of matrix 16. Their dot products are
+\[
+\begin{array}{l@{\quad}rcl}
+ \text{Child} & (1,-1,-1)\cdot(0,-1,-1)&=&2,\\
+ \text{Input} & (1,\phantom{-}1,\phantom{-}1)\cdot(0,-1,\phantom{-}1)&=&0.
+\end{array}
+\]
+Modulo two both give zero. The same change occurs for pairs
+\((5,13)\) and \((6,13)\). The three counts are \(135,136,129\)
+for the aligned child and \(138,136,129\) for the input.
+
+The difference in the first list accounts for the entire change
+from 403 to 400 in Table~\ref{nine}.
+
+\section{Reconstruction of the finite family}\label{rebuild}
+\subsection{Representatives and symmetry instructions}\label{instructions}
+The two inclusions in \nref{finite} can be checked starting
+from the originals of \app{maps}. To recognize a class, first
+compare the joint rank signatures in \sect{reaching}. If they agree,
+find a symmetry carrying all 23 terms to the proposed representative.
+One can in principle try all six role orders and all triples of
+invertible binary \(3\times3\) matrices in~\eqref{action}.
+The verification uses proposed maps to avoid that search. Each
+map is checked on the terms themselves. The instructions contain
+no vertex roster.
+
+\paragraph{Reconstruction without prescribed maps.}
+Start with an empty dictionary of
+class representatives. To \emph{insert} a formula, test its terms
+and tensor, then compute its joint rank signature. For a known
+signature, require an exact map to the stored representative. For
+a new signature, store the formula as representative and enqueue
+it. A signature match without a map would invalidate this
+use of signatures as dictionary keys. None occurs here.
+
+\begin{enumerate}
+\item Insert all reduced originals. While the queue is nonempty,
+remove a representative, generate all ordered flips and insert
+their results, recording the edges. Compute the connected components
+of this graph.
+\item Insert the formula obtained by Table~\ref{bridge} from the
+original \texttt{6a191bbb}. Exhaust the queue again and recompute
+the ordinary components on the enlarged vertex set.
+\item For every representative, check the paired lists, triples
+and shared-factor moves as below. For each four-set without a
+full flattening, compute its expression graph. For every alternative
+outside the starting component of that graph, restore the background.
+Require a map to a representative already present and record the
+two endpoint classes. No new vertex may be inserted during this test.
+\item Add these edges to the ordinary graph. Compute the new
+component partition on the unchanged set of vertices. To check
+the donor count, retain the source maps and every crossing
+replacement in the representative's coordinates.
+\end{enumerate}
+
+A different choice of representatives may change slot numbers
+and labels. Equivariance preserves the paths, block counts and
+component counts. The next conventions specify the particular
+verification used here.
+
+\paragraph{Map convention.}
+The three compressed streams of the certificate give integer
+instructions. All indices in them start at zero, unlike the
+original file slots in the tables. Each map has five entries
+\(j,f,P,Q,S\). The last three are nine-bit masks in row order.
+At a representative, sort the triples of nine-bit masks in
+\((U,V,Z)\) order. Each proposed symmetry starts with a left cyclic
+shift by \(j\) roles. If \(f=1\), apply
+\((A,B,C)\mapsto(A^\T,C^\T,B^\T)\). The remaining three words encode
+invertible binary matrices \(P,Q,S\). In the source and flip streams
+use
+\[
+       (P^{-1}AQ,\ Q^{-1}BS,\ S^{-1}CP).
+\]
+In the crossing stream use \(P,Q,S\) in place of their inverses
+and vice versa. Both conventions belong to the same group.
+For a flip command, first rotate the common role to the front,
+apply the flip, then start the proposed symmetry in that rotated order.
+
+\subsection{Traversal and the additional component}\label{seedmap}
+The source stream gives a target label and a map for each
+original. A flip instruction gives source and target labels,
+the shared role and the two ordered positions, followed by a
+map. A crossing instruction gives its sequence number, the
+source and target labels and a map.
+
+\paragraph{Ordinary closure.} Read \path{seeds.txt.gz} in increasing order
+of the original relative filenames. For each source, check the
+integer multiplication tensor, reduce modulo two, apply the proposed
+map and assign the result to its label. An assignment to an occupied
+label must reproduce the entire set of 23 triples. Upon first visiting
+a label, check legality and the binary tensor, and put it in the queue.
+For every pair of distinct labels require different rank signatures.
+These combine the two histograms of individual ranks and pair-sum
+ranks, with \emph{one} common order for the roles. Thus unequal
+signatures exclude equivalence. All identifications use actual maps.
+
+For each queued vertex and each role, generate every ordered
+pair sharing a factor in that role. Require exactly these commands in \path{flips.txt.gz},
+with no omissions or extras. Check legality, transform and assign
+each result as above. Exhausting the queue gives \(60\,035\) labels
+from \(9\,408\) starts. A path between classes lifts from any chosen
+representative. Hence this procedure suffices for ordinary reach.
+
+\paragraph{Bridge to the last 64 classes.}
+At label 5000 take slots
+\(11,12,8,19\) in that order, still zero-based. In trace coordinates
+they have the form
+\[
+ (x,p,E),\quad(x,q,F),\quad(y,h,K),\quad(z,p+h,F+K).
+\]
+Apply \(\Delta_4\), then flip the first two new terms.
+Add the second \(V\) to the first and the first \(Z\) to the second. The result, sorted,
+gets label 5002. Check both steps and exhaust the ordinary
+queue once more. Exactly 64 additional classes appear. This gives
+a path to each claimed vertex. To exclude any further vertices we
+still have to check every other allowed substitution.
+
+For the same bridge in the original coordinates, use
+\texttt{6a191bbb} (source index 13374). Its seed instruction is
+\((5000,1,1,403,107,345)\). The four sorted slots above correspond
+to original slots \(14,18,20,19\), now one-based. Inverting the seed
+map gives Table~\ref{bridge}. Crossing 253 uses
+the identity alignment. In the original masks, put the roles
+in order \(V,U,W\) for the rule, restore \(U,V,W\), then apply
+\(\cmd{18}{14}{V}\).
+
+\subsection{Coverage of the allowed replacements}\label{coverage}
+Across the \(60\,099\) representatives, the ordinary check verifies
+\(548\,958\) ordered flips including 77 returns to the same class.
+There are \(273\,755\) undirected edges between different classes.
+The first count records commands. Different ordered pairs of slots
+or different shared roles can lead to the same pair of classes.
+Removing loops and repeated ordered endpoints leaves \(547\,510\)
+directed pairs, which occur in reverse pairs.
+
+All \(180\,297\) lists of paired products have rank 23. Of
+\(106\,435\,329\) triples, the numbers with one, two and three independent
+roles are \(176\,910\), \(7\,465\,184\) and \(98\,793\,235\).
+These tests are invariant under the allowed symmetries.
+
+\paragraph{Four positions.} For each increasing triple of positions, find
+every greater fourth index whose factor lies in the triple's span
+in every role in which the triple is independent. These are exactly
+the exceptions to a full flattening. Indeed, a dependent triple
+cannot reach dimension four with one more factor. For every independent role we can look up its seven nonzero
+subset sums. The scan also checks that no factor appears more
+than twice in any one role.
+
+In each of the \(74\,783\) exceptions, each role has dimension
+three. For each of the 16 patterns, construct a model by making
+the column at the highest relation bit the sum of the other indicated
+columns and using a basis in the remaining positions. Compare
+all expressions by complementary pair sums in \(3\times3\times3\)
+binary space, as in \sect{deficient}. No shorter expression exists.
+The greatest finite distance from each starting pattern is at most
+five (Table~\ref{observed}). Fourteen patterns give connected graphs.
+
+\begin{table}[!htb]\centering\small
+\caption{The sixteen patterns without a full flattening in \(\mathcal F\).
+For each pattern, \(n\) counts occurrences on the chosen representatives,
+\(s\) is the number of expressions reachable by flips from the block,
+\(d\) the greatest such distance and \(t\) the number of other shortest
+expressions outside that component.}\label{observed}
+\begin{tabular}{@{}rrrrr@{\qquad\qquad}rrrrr@{}}
+\toprule
+Pattern & \(n\) & \(s\) & \(d\) & \(t\) & Pattern & \(n\) & \(s\) & \(d\) & \(t\)\\
+\midrule
+\((3,5,9)\)&\(3\,358\)&16&2&0 & \((3,13,13)\)&775&3&1&0\\
+\((3,5,10)\)&\(5\,972\)&22&3&0 & \((3,13,14)\)&\(1\,516\)&3&1&3\\
+\((3,5,11)\)&\(19\,999\)&16&3&0 & \((3,13,15)\)&\(1\,530\)&3&1&0\\
+\((3,5,15)\)&\(10\,021\)&16&4&0 & \((3,15,15)\)&758&3&1&3\\
+\((3,7,11)\)&\(2\,980\)&22&4&0 & \((7,7,11)\)&344&1&0&0\\
+\((3,7,12)\)&\(5\,972\)&22&4&0 & \((7,11,13)\)&52&1&0&0\\
+\((3,7,13)\)&\(20\,013\)&16&4&0 & \((7,11,15)\)&3&1&0&0\\
+\((3,12,15)\)&\(1\,488\)&22&5&0 & \((15,15,15)\)&2&1&0&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the other two patterns, align the model to the four selected
+terms by a common slot order and a role permutation realizing the
+matching relations. The factor lists then determine linear
+isomorphisms on their spans. Transport all three opposite expressions.
+Visit the exceptional blocks in increasing order of class label
+and then of sorted positions. For a deterministic alignment take
+the least pair of role order and slot order realizing the pattern.
+Order the opposite model expressions lexicographically by their
+sorted triples of masks. Use this order for the crossing stream.
+For each, keep the nineteen other terms and verify legality and the
+complete image specified in \path{across.txt.gz}. In every case, the
+target lies in a different ordinary component. Conversely, every
+expression in the same local component gives a legal ordinary path,
+since every ordinary shared-factor choice is legal throughout the
+verified family. Together with the full-flattening case, this
+establishes closure.
+
+\subsection{Recovering the signed donor comparisons}\label{back}
+For an original receiver, invert each crossing map at its label
+to recover the entire child, then invert the receiver map. The
+difference gives the required four terms in the original coordinates.
+The checked list covers every replacement of this kind because
+each receiver map gives a bijection on blocks and their alternatives.
+For each donor containing all four terms, compare signed partial
+tensors. Verify the accepted children and compare full signed
+presentations by sorted normalized coefficient strings. The resulting
+17 children, 14 binary classes and nine remaining signed comparisons
+belong to this specified pool and convention alone.
+
+Table~\ref{directmatches} records every graft for which the signed
+child already occurs up to order and placement of signs. For instance,
+the four rows with receiver \texttt{d5bd72d9} insert terms from four
+different donors. They all give the same signed child,
+\texttt{4e2da3c3}. Thus eleven grafts account for eight of the
+seventeen children. The other nine arise once each, as shown in
+Table~\ref{nine}.
+
+\begin{table}[!htb]\centering\small
+\caption{The eleven grafts giving direct signed matches. The slots are
+one-based in the original files. Pair them in the indicated order.
+The last column identifies the matching original after normalization
+as in \sect{identifiers}.}\label{directmatches}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Child & Receiver and removed slots & Donor and inserted slots & Match\\
+\midrule
+\texttt{0586b3e8} & \texttt{001004bb} 12,15,20,23 & \texttt{97be9711} 9,14,22,23 & \texttt{97be9711}\\
+\texttt{0e9abf34} & \texttt{d320b8a9} 12,13,21,22 & \texttt{d5bd72d9} 14,15,21,22 & \texttt{d5bd72d9}\\
+\texttt{0ea83de1} & \texttt{0d2f18ac} 10,14,22,23 & \texttt{d6db7247} 12,14,20,23 & \texttt{d6db7247}\\
+\texttt{4e2da3c3} & \texttt{d5bd72d9} 14,15,21,22 & \texttt{1f4e605c} 13,14,21,22 & \texttt{d320b8a9}\\
+\texttt{4e2da3c3} & \texttt{d5bd72d9} 14,15,21,22 & \texttt{367417d7} 12,13,21,22 & \texttt{d320b8a9}\\
+\texttt{4e2da3c3} & \texttt{d5bd72d9} 14,15,21,22 & \texttt{6278cbd0} 12,13,21,22 & \texttt{d320b8a9}\\
+\texttt{4e2da3c3} & \texttt{d5bd72d9} 14,15,21,22 & \texttt{d320b8a9} 12,13,21,22 & \texttt{d320b8a9}\\
+\texttt{52c3d552} & \texttt{89c5aaf9} 8,13,20,21 & \texttt{e7edd2b9} 18,19,21,22 & \texttt{e7edd2b9}\\
+\texttt{82d8ee91} & \texttt{97be9711} 9,14,22,23 & \texttt{001004bb} 12,15,20,23 & \texttt{001004bb}\\
+\texttt{8d7cb780} & \texttt{e7edd2b9} 18,19,21,22 & \texttt{89c5aaf9} 8,13,20,21 & \texttt{89c5aaf9}\\
+\texttt{9e27bbfd} & \texttt{d6db7247} 12,14,20,23 & \texttt{0d2f18ac} 10,14,22,23 & \texttt{0d2f18ac}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Checks by source.}
+The source pair named in \sect{secondparts} suffices for the second
+binary example. Only \sect{prescribed} needs the HKS archive.
+The comparisons in Tables~\ref{nine} and~\ref{directmatches} use the
+ternary collection independently of the graph. To check
+exhaustiveness, compare the results of the traversal and donor
+test with both tables, using the full child identifiers,
+both source filenames and both sets of slots.
+
+\clearpage
+\begingroup
+\normalsize\raggedright
+\interlinepenalty=10000
+\begin{thebibliography}{99}
+\label{refs}\addcontentsline{toc}{section}{References}
+\setlength{\itemsep}{6pt plus .5pt}
+\setlength{\parskip}{0pt}
+\bibitem{km}
+M. Kauers and J. Moosbauer.
+\href{https://doi.org/10.1145/3597066.3597120}{Flip graphs for matrix multiplication}.
+\emph{ISSAC 2023}, 381--388. Numbering from \arx{2212.01175v1} (2022).
+\bibitem{old}
+L. Clark. \emph{Three- and four-term grafts of rank-23 schemes for
+\(3\times3\) matrix multiplication}. Manuscripts and certificates in
+the Zenodo datasets \emph{Supplementary material for} this title,
+editions \href{https://doi.org/10.5281/zenodo.24515222}{23 (24 Nov.)},
+\href{https://doi.org/10.5281/zenodo.24544189}{24 (25 Nov.)} and
+\href{https://doi.org/10.5281/zenodo.24552190}{25 (26 Nov. 2026)}.
+DOIs 10.5281/zenodo.24515222, 10.5281/zenodo.24544189 and 10.5281/zenodo.24552190. Edition 25, manuscript \S\S2--6.
+\href{https://github.com/lclarko/three-and-four-term-grafts/tree/edition-25}{Verification companion}, tag \texttt{edition-25}.
+\bibitem{thesis}
+J. Moosbauer. \href{https://epub.jku.at/obvulihs/download/pdf/9217131}{\emph{Search Techniques for Matrix Algorithms}}.
+Doctoral thesis, Johannes Kepler University Linz (2023), \S4.8, pp.~46--53.
+\bibitem{perminov}
+A. I. Perminov. So many ways to multiply \(3\times3\) matrices: A large dataset of rank-23 schemes. \arx{2611.31155v1} (2026), \S\S3--5.
+\href{https://github.com/dronperminov/rank23_3x3_dataset/tree/500c2942cf213d8506a9be76118d3c8d06ba5c05}{Dataset v1.0}, revision \texttt{500c2942cf21}.
+\bibitem{brent1970}
+R. P. Brent. \href{https://maths-people.anu.edu.au/~brent/pd/rpb002i.pdf}{\emph{Algorithms for Matrix Multiplication}}.
+Stanford University, Computer Science Department, STAN-CS-70-157 (1970), Eq.~(5.03).
+\bibitem{medley}
+Z. Medley, A. Gokul, Q. Luu and P. Manolios.
+GPU-accelerated search for fast matrix multiplication over \(\F\).
+\arx{2609.17533v2} (2026).
+\bibitem{acl}
+Q. Luu, Z. Medley and P. Manolios. \href{https://doi.org/10.4204/EPTCS.459.9}{Formalizing the connectivity theorem for the matrix multiplication flip graph in ACL2}. \emph{EPTCS} 459 (2026), 122--139. \arx{2612.05729v1}, Def.~2.5 and Thm.~5.1.
+\bibitem{wood}
+M. Kauers and I. Wood. Exploring the meta flip graph for matrix multiplication.
+\arx{2510.19787v1} (2025), \S\S1--2.
+\bibitem{deg}
+H. F. de Groote. \href{https://doi.org/10.1016/0304-3975(78)90038-5}{On varieties of optimal algorithms for the computation of bilinear mappings I. The isotropy group of a bilinear mapping}.
+\emph{Theoret. Comput. Sci.} 7 (1978), 1--24.
+\bibitem{hks}
+M. J. H. Heule, M. Kauers and M. Seidl.
+\href{https://doi.org/10.1016/j.jsc.2020.10.003}{New ways to multiply \(3\times3\)-matrices}.
+\emph{J. Symbolic Comput.} 104 (2021), 899--916.
+\arx{1905.10192v1}, \S4.
+\href{http://www.algebra.uni-linz.ac.at/research/matrix-multiplication/schemes-tab.tgz}{ASCII archive}.
+\bibitem{normal}
+M. Kauers and J. Moosbauer. \href{https://doi.org/10.1007/978-3-031-19685-0_11}{A normal form for matrix multiplication schemes}.
+\emph{Algebraic Informatics}, LNCS 13706 (2022), 149--160. \arx{2206.00550v1}, \S\S2--3.
+\bibitem{shaw}
+R. Shaw, N. Gordon and H. Havlicek.
+\href{https://doi.org/10.1007/s10623-011-9508-y}{Aspects of the Segre variety \(\mathcal S_{1,1,1}(2)\)}.
+\emph{Des. Codes Cryptogr.} 62 (2012), 225--239.
+\href{https://www.geometrie.tuwien.ac.at/havlicek/pub/aspects.pdf}{Author version}, Eqs.~(3), (9) and (29).
+\bibitem{triads}
+H. Havlicek. \href{https://www.geometrie.tuwien.ac.at/havlicek/slides/irsee2014.pdf}{\emph{Tetrads of lines spanning \(\mathrm{PG}(7,2)\)}}.
+Irsee, 15 September 2014, slides 10--11. Joint work with R. Shaw and N. Gordon.
+\bibitem{ls}
+M. Lavrauw and J. Sheekey. \href{https://mlavrauw.github.io/Preprints/LaSh2012_CF.pdf}{Aspects of tensor products over finite fields and Galois geometries}.
+\emph{Galois Geometries and Applications}, Proceedings of the Academy Contact Forum (2014), 95--102. Preprint of 31 December 2012, Prop.~2.1.
+\bibitem{subspaces}
+M. Lavrauw and J. Sheekey. \href{https://doi.org/10.1007/s00022-016-0316-4}{Classification of subspaces in
+\(\mathbb F^2\otimes\mathbb F^3\) and orbits in
+\(\mathbb F^2\otimes\mathbb F^3\otimes\mathbb F^r\)}.
+\emph{J. Geom.} 108 (2017), 5--23. \arx{1503.07894v2}, Thm.~3.2 and Table~3.
+\bibitem{kres}
+G. Sidebottom. \href{https://github.com/gsidebottom/logic/blob/33120328ef2376d3bfe214e93fac29754b694838/src/bin/kres.rs\#L16-L42}{\texttt{kres}}, \texttt{gsidebottom/logic}, revision \texttt{33120328ef23}, \path{src/bin/kres.rs}, lines 16--42 (2026).
+\bibitem{group}
+G. Sidebottom. \href{https://github.com/gsidebottom/logic/blob/b185368f77eb6cc6073862cfe3dee305542b3595/src/flip_group.rs}{Subspace re-decomposition moves for the mod-2 flip engine}. \texttt{gsidebottom/logic}, revision \texttt{b185368f77eb}, \path{src/flip_group.rs}, opening notes (2026).
+\bibitem{planes}
+M. Lavrauw and J. Sheekey. \href{https://doi.org/10.1016/j.ffa.2013.11.002}{Orbits of the stabiliser group of the Segre variety product of three projective lines}. \emph{Finite Fields Appl.} 26 (2014), 1--6. \arx{1207.3972v1}, \S3.
+\bibitem{koyfman}
+D. Koyfman. Flip graphs in higher dimensions: Searching for one-step multiplication algorithms. \arx{2612.03901v2} (2026).
+\bibitem{cnot}
+M. Webster, S. Koutsioumpas and D. E. Browne. \href{https://doi.org/10.22331/q-2026-09-21-2212}{Heuristic and optimal synthesis of CNOT and Clifford circuits}. \emph{Quantum} 10 (2026), 2212. \arx{2503.14660v3}, \S2.4.1 and Table~1.
+\bibitem{bh}
+M. R. Bremner and J. Hu. Canonical forms of small tensors over \(\F\).
+\arx{1206.5179v1} (2012), \S5 and Table~8, p.~10.
+\bibitem{side}
+G. Sidebottom. \href{https://github.com/gsidebottom/logic/blob/b9855dd00763a2e481d74b5b138a226130678d88/matmul/equiv.py\#L161-L174}{\texttt{fingerprint}}, \texttt{gsidebottom/logic}, revision \texttt{b9855dd00763}, \path{matmul/equiv.py}, lines 161--174 (2026).
+\bibitem{tomar}
+T. S. Tomar. \href{https://hexagonmath.org/2611.00375v2}{Local optimality of rank-47 schemes for \(4\times4\) matrix multiplication over \(\F\)}.
+Hexagon 2611.00375v2 (2026), App.~B.1.
+\bibitem{berger}
+G. O. Berger, P.-A. Absil, L. De Lathauwer, R. M. Jungers and M. Van Barel.
+\href{https://doi.org/10.1016/j.cam.2021.113941}{Equivalent polyadic decompositions of matrix multiplication tensors}.
+\emph{J. Comput. Appl. Math.} 406 (2022), 113941. \arx{1902.03950v2}, (12) and Remark~4.4.
+\bibitem{tich}
+P. Tichavsk\'y. Characterization of decomposition of matrix multiplication tensors. \arx{2104.05323v1} (2021), \S IV, Eqs.~(30)--(36).
+\bibitem{localhks}
+M. J. H. Heule, M. Kauers and M. Seidl.
+\href{https://doi.org/10.1007/978-3-030-24258-9_10}{Local search for fast matrix multiplication}. \emph{SAT 2019}, LNCS 11628,
+155--163. \arx{1903.11391v2}, Fig.~1.
+\bibitem{pencil}
+M. Lavrauw and J. Sheekey. \href{https://doi.org/10.1016/j.laa.2015.03.005}{Canonical forms of \(2\times3\times3\) tensors over the real field, algebraically closed fields, and finite fields}. \emph{Linear Algebra Appl.} 476 (2015), 133--147. \arx{1411.5910v2}, \S3.2.
+\end{thebibliography}
+\endgroup
+\end{document}
